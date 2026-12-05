@@ -113,7 +113,7 @@ def footer():
     return f'''<footer><div class="wrap">
   <div class="social">
     <a href="{GITHUB}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{ic("github")}</a>
-    <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{ic("linkedin")}</a>
+    <a href="{LINKEDIN}" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn">{ic("linkedin")}</a>
     <a href="mailto:{CONTACT}" aria-label="Email">{ic("mail")}</a>
   </div>
   <p>&copy; 2026 Jigyasu Singh Chouhan &middot; Built with HTML, CSS and a healthy fear of Friday deploys.</p>
@@ -187,10 +187,16 @@ EXPERIENCE = [
 ]
 
 PERSON_LD = {
-    "@context": "https://schema.org", "@type": "Person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
+    "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
     "image": SITE + "/images/about-me.png", "jobTitle": "DevOps, Platform & SRE Engineer",
     "description": "DevOps and Platform Engineer with 3 years of experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
-    "sameAs": [GITHUB, LINKEDIN],
+    "sameAs": [GITHUB, LINKEDIN, CREDLY],
+    "alternateName": ["Jigyasu Chouhan", "Jigyasu Singh Chouhan DevOps Engineer"],
+    "knowsLanguage": ["en", "hi"],
+    "workLocation": [{"@type": "Place", "name": "Pune, Maharashtra, India"}, {"@type": "Place", "name": "Ahmedabad, Gujarat, India"},
+                     {"@type": "Place", "name": "Bangalore, Karnataka, India"}, {"@type": "Place", "name": "Remote"}],
+    "hasOccupation": {"@type": "Occupation", "name": "DevOps Engineer", "occupationLocation": [
+        {"@type": "City", "name": "Pune"}, {"@type": "City", "name": "Ahmedabad"}, {"@type": "City", "name": "Bangalore"}]},
     "knowsAbout": ["AWS", "Microsoft Azure", "Kubernetes", "Terraform", "DevSecOps", "CI/CD", "ISO 27001", "SOC 2", "vLLM", "Redis", "RabbitMQ", "Celery"],
     "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
                       "credentialCategory": "Professional Certification", "validFrom": "2026-12-05",
@@ -199,10 +205,14 @@ PERSON_LD = {
 
 
 def index_page():
-    desc = ("Jigyasu Singh Chouhan is a DevOps, Platform and SRE Engineer with 3 years of experience, AWS Certified Solutions Architect - Associate, "
-            "building and operating cloud infrastructure, CI/CD, DevSecOps and production AI infrastructure.")
-    out = head("Jigyasu Singh Chouhan | DevOps, Platform & SRE Engineer", desc, "",
-               f'<script type="application/ld+json">{json.dumps(PERSON_LD)}</script>')
+    desc = ("Jigyasu Singh Chouhan: DevOps, Platform & SRE Engineer, AWS Certified. Open to DevOps roles in Pune, Ahmedabad, Bangalore and remote. "
+            "Projects, resume, LinkedIn, GitHub.")
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
+               "inLanguage": "en", "about": {"@id": SITE + "/#person"}}
+    page_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "name": "Jigyasu Singh Chouhan, DevOps Engineer",
+               "mainEntity": {"@id": SITE + "/#person"}}
+    out = head("Jigyasu Singh Chouhan | DevOps Engineer, Pune & Ahmedabad", desc, "",
+               "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (PERSON_LD, site_ld, page_ld)))
     out += nav("")
     term = "".join(
         f'<div class="l l{i}"><span class="c">{e(c)}</span><span class="o">{e(o)}</span></div>' for i, (c, o) in enumerate(TERM_LINES))
@@ -220,7 +230,7 @@ def index_page():
   <div class="hero-grid">
     <div>
       <img class="avatar" src="images/about-me.png" width="88" height="88" alt="Portrait of Jigyasu Singh Chouhan">
-      <div class="eyebrow">Pune / Bangalore &middot; open to remote</div>
+      <div class="eyebrow">DevOps Engineer &middot; Pune &middot; Ahmedabad &middot; Bangalore &middot; Remote</div>
       <h1><span class="grad">Jigyasu Singh Chouhan</span></h1>
       <p class="role">DevOps, Platform &amp; SRE Engineer. I design, build, deploy and operate real systems on AWS.</p>
       <div class="typed" aria-hidden="true">$ <span>automate --everything --pray-never</span></div>
@@ -317,7 +327,7 @@ def index_page():
     <div class="card rv kv">
       <div><b>Email</b><a href="mailto:{CONTACT}">{CONTACT}</a></div>
       <div><b>Location</b>Pune, India (available for remote)</div>
-      <div><b>Links</b><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div><b>Links</b><a href="{LINKEDIN}" target="_blank" rel="me noopener noreferrer">LinkedIn</a> &middot; <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       <div><b>Resume</b><a href="Jigyasu%20Singh%20Chouhan_2026.pdf">Download PDF</a></div>
     </div>
   </div>
@@ -371,7 +381,7 @@ def projects_page():
     url = f"{SITE}/projects.html"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
-         "author": {"@type": "Person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/"}},
+         "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Projects", "item": url}]},
@@ -419,10 +429,38 @@ def main():
     pages = {"index.html": index_page(), "projects.html": projects_page(), "404.html": not_found()}
     for name, content in pages.items():
         (ROOT / name).write_text(content)
+    import datetime
+    today = datetime.date.today().isoformat()
     urls = [SITE + "/", SITE + "/projects.html"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+                                      + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    bots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+            "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
+    rob = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(rob)
+    c = CONTACT
+    llms = f"""# Jigyasu Singh Chouhan
+
+> DevOps, Platform and SRE Engineer (about 3 years, AWS Certified Solutions Architect - Associate). Open to DevOps roles in Pune, Ahmedabad, Bangalore and remote.
+
+- Website: {SITE}/
+- Projects: {SITE}/projects.html
+- Resume (PDF): {SITE}/Jigyasu%20Singh%20Chouhan_2026.pdf
+- LinkedIn: {LINKEDIN}
+- GitHub: {GITHUB}
+- Credential: {CREDLY}
+- Contact: {c}
+
+## Focus
+AWS, Azure, Kubernetes, Terraform, CI/CD, DevSecOps, observability and production AI infrastructure.
+
+## Projects
+- BreezeStay (independent, sole engineer): https://breezestay.in
+- Drishti Enterprise (independent): https://drishti.breezestay.in
+- Sutra Monitor (independent): https://sutra.breezestay.in
+- Details and evidence notes: {SITE}/projects.html
+"""
+    (ROOT / "llms.txt").write_text(llms)
 
 
 if __name__ == "__main__":

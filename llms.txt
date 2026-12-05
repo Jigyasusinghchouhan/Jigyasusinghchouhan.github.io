@@ -1,0 +1,20 @@
+# Jigyasu Singh Chouhan
+
+> DevOps, Platform and SRE Engineer (about 3 years, AWS Certified Solutions Architect - Associate). Open to DevOps roles in Pune, Ahmedabad, Bangalore and remote.
+
+- Website: https://jigyasusinghchouhan.github.io/
+- Projects: https://jigyasusinghchouhan.github.io/projects.html
+- Resume (PDF): https://jigyasusinghchouhan.github.io/Jigyasu%20Singh%20Chouhan_2026.pdf
+- LinkedIn: https://www.linkedin.com/in/jigyasusinghchouhan/
+- GitHub: https://github.com/Jigyasusinghchouhan
+- Credential: https://www.credly.com/badges/4d9b1f2b-e49f-4742-b7d5-4d13f0afee01/public_url
+- Contact: jigyashu2001@gmail.com
+
+## Focus
+AWS, Azure, Kubernetes, Terraform, CI/CD, DevSecOps, observability and production AI infrastructure.
+
+## Projects
+- BreezeStay (independent, sole engineer): https://breezestay.in
+- Drishti Enterprise (independent): https://drishti.breezestay.in
+- Sutra Monitor (independent): https://sutra.breezestay.in
+- Details and evidence notes: https://jigyasusinghchouhan.github.io/projects.html
