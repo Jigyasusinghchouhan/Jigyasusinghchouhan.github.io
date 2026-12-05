@@ -16,7 +16,7 @@ e = html.escape
 
 CATS = {
     "independent": ("Independent", "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300", "rocket"),
-    "professional": ("Professional · Rootle AI", "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300", "briefcase"),
+    "professional": ("Professional work", "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300", "briefcase"),
     "handson": ("Independent · Hands-on build", "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300", "wrench"),
     "academic": ("Academic · MCA", "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", "graduation-cap"),
 }
@@ -121,11 +121,11 @@ PROJECTS = [
         slug="multi-model-ai-infrastructure", cat="professional", icon="cpu", accent="blue",
         name="Multi-Model AI Infrastructure", role="DevOps / AI Infrastructure Engineer",
         purpose="Self-hosted LLM inference on GPU infrastructure for real-time and batch workloads.",
-        summary="Self-hosted Qwen, Llama, Gemma and Mistral models served with vLLM, with benchmarking used to choose how each workload is served.",
+        summary="Self-hosted open-weight LLMs served with vLLM, with benchmarking used to choose how each workload is served.",
         live=None, repo=None,
-        tags=["vLLM", "Qwen", "Llama", "Gemma", "Mistral", "CUDA", "Docker", "Linux", "GPU"],
+        tags=["vLLM", "Multi-model serving", "CUDA", "Docker", "Linux", "GPU"],
         contribution=[
-            "Professional work at Rootle AI (Nov 2025 to Dec 2026), as part of my DevOps role there. I have since left the company. Internal system, so no public code.",
+            "Professional work in an employer DevOps role (Nov 2025 to Dec 2026), since ended. Internal system, so no public code.",
             "Designed the self-hosted inference setup, ran benchmarks and tuned resource utilisation.",
         ],
         architecture=[
@@ -136,7 +136,7 @@ PROJECTS = [
         ],
         layers=[("Workloads", ["Real-time inference", "Batch inference"]),
                 ("Routing", ["Workload-specific model routing"]),
-                ("Serving", ["vLLM", "Qwen", "Llama", "Gemma", "Mistral"]),
+                ("Serving", ["vLLM", "Multiple open-weight LLMs"]),
                 ("Platform", ["Docker", "CUDA", "Linux", "GPU hosts"]),
                 ("Measurement", ["Latency", "Throughput", "GPU utilisation", "Inference cost"])],
         challenges=[
@@ -148,7 +148,7 @@ PROJECTS = [
             "Benchmark methodology covered latency, throughput, GPU utilisation and cost.",
             "Benchmark numbers come from employer workloads and are not published on this site.",
         ],
-        evidence="Resume (Rootle AI role and Key Projects). Internal infrastructure, so there is no public repository or live link. No performance or cost-saving percentages are claimed for this project.",
+        evidence="Resume (employer role and Key Projects). Internal infrastructure, so there is no public repository or live link. No performance or cost-saving percentages are claimed for this project.",
     ),
     dict(
         slug="django-cicd-aws", cat="handson", icon="git-merge", accent="amber",
@@ -365,8 +365,8 @@ def build_page(index_src):
             <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">Projects &amp; case studies</h1>
             <p class="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">Systems I have designed, built, deployed and operated. Each one is labelled by where it came from, so employer work and independent work are never mixed up.</p>
             <div class="mt-8 grid sm:grid-cols-2 gap-3 text-left text-sm text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-                <div class="glass-card rounded-2xl p-4"><strong class="text-violet-600">Independent</strong>: BreezeStay, Drishti Enterprise and Sutra Monitor are my own products under one body of independent engineering work. They are not Rootle projects.</div>
-                <div class="glass-card rounded-2xl p-4"><strong class="text-blue-600">Professional</strong>: work done in an employer role is marked with the employer. Internal systems have no public code, and figures are only stated where I can support them.</div>
+                <div class="glass-card rounded-2xl p-4"><strong class="text-violet-600">Independent</strong>: BreezeStay, Drishti Enterprise and Sutra Monitor are my own products under one body of independent engineering work. They are not employer projects.</div>
+                <div class="glass-card rounded-2xl p-4"><strong class="text-blue-600">Professional</strong>: work done in an employer role is marked as professional, without company details. Internal systems have no public code, and figures are only stated where I can support them.</div>
             </div>
             <div class="flex flex-wrap justify-center gap-2 mt-8" role="group" aria-label="Filter projects by origin">{filters}</div>
         </header>
