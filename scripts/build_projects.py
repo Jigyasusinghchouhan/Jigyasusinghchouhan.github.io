@@ -66,6 +66,7 @@ PROJECTS = [
         contribution=[
             "Designed and built the platform full stack as an independent project, part of the same independent engineering work as BreezeStay and Sutra Monitor.",
             "Implemented the AWS integrations, dashboards, alerting logic and lifecycle actions.",
+            "Built on my own, not for any company or employer.",
         ],
         architecture=[
             "Next.js / React / TypeScript application using Server Actions to call AWS through AWS SDK v3, keeping credentials server-side.",
@@ -97,6 +98,7 @@ PROJECTS = [
         tags=["Monitoring", "Observability", "Agents", "Dashboard", "Resource metrics"],
         contribution=[
             "Creator and engineer of the agents and the central dashboard, part of my independent engineering work alongside BreezeStay and Drishti.",
+            "Built on my own, not for any company or employer.",
         ],
         architecture=[
             "Lightweight server-side monitoring agents collect host resource-utilisation metrics.",
