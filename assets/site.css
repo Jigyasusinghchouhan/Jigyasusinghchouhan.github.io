@@ -1,8 +1,8 @@
-/* Portfolio design system. Light, warm-neutral theme: ink and cream with one terracotta accent. No gradients, no build step. */
+/* Portfolio design system. Light, warm-neutral theme: ink and cream with one coral-red accent. No gradients, no build step. */
 :root{
   --bg:#faf8f3;--bg2:#f3f0e8;--surface:#ffffff;--surface2:#f6f3ec;--border:#e4dfd3;--border2:#cfc8b8;
   --text:#1c1917;--muted:#52606d;--faint:#7b8794;
-  --accent:#b45309;--accent-dark:#7c3a06;--ink:#1c1917;--ok:#2f855a;
+  --accent:#cf4129;--accent-dark:#9f2f1c;--ink:#1c1917;--ok:#2f855a;
   --shadow:0 6px 24px -12px rgba(31,41,51,.25);
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -92,7 +92,7 @@ a.card{display:flex;flex-direction:column;gap:10px;color:inherit}a.card:hover{te
 .grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:980px){.g3{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
 .badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px;border:1px solid}
-.b-independent{color:#7c3a06;border-color:#ecd2ae;background:#fbeedd}
+.b-independent{color:#9f2f1c;border-color:#f4c7bd;background:#fdebe6}
 .b-professional{color:#14532d;border-color:#b7dfc6;background:#e6f4ec}
 .b-handson{color:#44403c;border-color:#d6d3cd;background:#ece9e3}
 .b-academic{color:#3e4c59;border-color:#d3d0c6;background:#efece4}
