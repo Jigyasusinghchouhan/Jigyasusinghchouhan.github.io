@@ -1,15 +1,6 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  // theme
-  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  if (saved) root.setAttribute('data-theme', saved);
-  var tbtn = document.getElementById('theme-toggle');
-  if (tbtn) tbtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
   // mobile menu
   var mb = document.getElementById('menu-btn'), links = document.getElementById('nav-links');
   if (mb && links) {

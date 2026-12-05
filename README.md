@@ -27,7 +27,7 @@ Every project has an `evidence` field. Do not add metrics, customers or uptime c
 
 ## Design notes
 
-Dark "infra" theme by default with a light-theme toggle (saved in `localStorage`). System font stack, so no font downloads. Animations respect `prefers-reduced-motion`. Independent projects, employer work and academic work are labelled separately.
+Light, warm-neutral theme with a single blue accent and no gradients. System font stack, so no font downloads. Animations respect `prefers-reduced-motion`. Independent projects, employer work and academic work are labelled separately.
 
 ## Deploy
 

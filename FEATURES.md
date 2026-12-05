@@ -1,6 +1,6 @@
 # Features
 
-- Dark infra theme with light-theme toggle; no framework, CDN or build step
+- Light warm-neutral theme with one accent colour; no framework, CDN or build step
 - Animated hero terminal and CI/CD pipeline (CSS only, reduced-motion safe)
 - Resume-backed stats band with count-up numbers
 - Project cards plus a dedicated Projects page with expandable case studies, origin filter and JSON-LD

@@ -61,14 +61,14 @@ def ic(name, cls=""):
 def head(title, desc, path, extra=""):
     url = f"{SITE}/{path}"
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="Jigyasu Singh Chouhan">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#faf8f3">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jigyasu Singh Chouhan">
@@ -85,7 +85,6 @@ def head(title, desc, path, extra=""):
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}/images/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/site.css">
 {extra}
 </head>
@@ -104,7 +103,6 @@ def nav(active):
     {a("index.html#about", "About", "about")}{a("index.html#skills", "Skills", "skills")}{a("projects.html", "Projects", "projects")}{a("index.html#experience", "Experience", "experience")}{a("index.html#contact", "Contact", "contact")}
   </nav>
   <div style="display:flex;gap:8px">
-    <button class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme">{ic("sun")}</button>
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">{ic("menu")}</button>
   </div>
 </div></header>
@@ -234,7 +232,7 @@ def index_page():
       <div class="chips"><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Kubernetes &middot; Terraform &middot; CI/CD</span><span class="chip">Production AI infrastructure</span></div>
     </div>
     <div class="term hero-art" aria-label="Animated terminal">
-      <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
+      <div class="term-bar"><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
       <div class="term-body">{term}</div>
     </div>
   </div>
@@ -267,8 +265,8 @@ def index_page():
       <li><span>Founded <b>BreezeStay</b> and built <b>Drishti Enterprise</b> and <b>Sutra Monitor</b> independently.</span></li>
     </ul></div>
     <div class="grid">
-      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent)">Production experience</h3><ul class="ticks"><li>Incident handling and P1/P2 support</li><li>High availability and auto-scaling</li><li>Reliability engineering</li><li>Production infrastructure ownership</li></ul></div>
-      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent)">Current focus</h3><ul class="ticks"><li>AI infrastructure and GPU optimisation</li><li>Platform engineering</li><li>DevSecOps integration</li><li>Scalable distributed systems</li></ul></div>
+      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent-dark)">Production experience</h3><ul class="ticks"><li>Incident handling and P1/P2 support</li><li>High availability and auto-scaling</li><li>Reliability engineering</li><li>Production infrastructure ownership</li></ul></div>
+      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent-dark)">Current focus</h3><ul class="ticks"><li>AI infrastructure and GPU optimisation</li><li>Platform engineering</li><li>DevSecOps integration</li><li>Scalable distributed systems</li></ul></div>
     </div>
   </div>
 </div></section>
@@ -301,7 +299,7 @@ def index_page():
 <section id="shell"><div class="wrap">
   <div class="sec-head rv"><div class="eyebrow">06 / shell</div><h2>Poke around the terminal</h2><p>A tiny shell, because every DevOps portfolio needs one. Try <code class="mono">help</code>, <code class="mono">joke</code> or <code class="mono">coffee</code>.</p></div>
   <div class="shell rv">
-    <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
+    <div class="term-bar"><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
     <div class="shell-body"><div class="out">Welcome. Type <b>help</b> to see commands.</div><div id="shell-out"></div></div>
     <label class="shell-in"><span>$</span><input id="shell-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="help"></label>
   </div>
@@ -391,8 +389,8 @@ def projects_page():
   <h1><span class="grad">Projects &amp; case studies</span></h1>
   <p class="note">Systems I have designed, built, deployed and operated. Each one is labelled by where it came from, so employer work and independent work are never mixed up.</p>
   <div class="grid g2" style="max-width:860px;margin:26px auto 0;text-align:left">
-    <div class="card"><b style="color:#c4b5fd">Independent</b><p style="margin:6px 0 0;color:var(--muted)">BreezeStay, Drishti Enterprise and Sutra Monitor are my own products. They are not employer projects.</p></div>
-    <div class="card"><b style="color:#7dd3fc">Professional</b><p style="margin:6px 0 0;color:var(--muted)">Work done in an employer role is marked as professional, without company details. Internal systems have no public code, and figures appear only where I can support them.</p></div>
+    <div class="card"><b style="color:var(--accent-dark)">Independent</b><p style="margin:6px 0 0;color:var(--muted)">BreezeStay, Drishti Enterprise and Sutra Monitor are my own products. They are not employer projects.</p></div>
+    <div class="card"><b style="color:#14532d">Professional</b><p style="margin:6px 0 0;color:var(--muted)">Work done in an employer role is marked as professional, without company details. Internal systems have no public code, and figures appear only where I can support them.</p></div>
   </div>
   <div class="filters" role="group" aria-label="Filter projects by origin">{filters}</div>
 </div></section>
