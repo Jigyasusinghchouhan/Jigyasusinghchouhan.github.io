@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects &amp; Case Studies | Jigyasu Singh Chouhan, DevOps &amp; Platform Engineer</title>
+    <meta name="description" content="Engineering case studies by Jigyasu Singh Chouhan: BreezeStay, Drishti Enterprise, Sutra Monitor, multi-model vLLM GPU infrastructure and a Django CI/CD platform on AWS.">
+    <meta name="author" content="Jigyasu Singh Chouhan">
+    <link rel="canonical" href="https://jigyasusinghchouhan.github.io/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects &amp; Case Studies | Jigyasu Singh Chouhan, DevOps &amp; Platform Engineer">
+    <meta property="og:description" content="Engineering case studies by Jigyasu Singh Chouhan: BreezeStay, Drishti Enterprise, Sutra Monitor, multi-model vLLM GPU infrastructure and a Django CI/CD platform on AWS.">
+    <meta property="og:url" content="https://jigyasusinghchouhan.github.io/projects.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Projects &amp; Case Studies | Jigyasu Singh Chouhan, DevOps &amp; Platform Engineer">
+    <meta name="twitter:description" content="Engineering case studies by Jigyasu Singh Chouhan: BreezeStay, Drishti Enterprise, Sutra Monitor, multi-model vLLM GPU infrastructure and a Django CI/CD platform on AWS.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A0%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://jigyasusinghchouhan.github.io/projects.html",
+   "url": "https://jigyasusinghchouhan.github.io/projects.html",
+   "name": "Projects & Case Studies | Jigyasu Singh Chouhan, DevOps & Platform Engineer",
+   "description": "Engineering case studies by Jigyasu Singh Chouhan: BreezeStay, Drishti Enterprise, Sutra Monitor, multi-model vLLM GPU infrastructure and a Django CI/CD platform on AWS.",
+   "author": {
+    "@type": "Person",
+    "name": "Jigyasu Singh Chouhan",
+    "url": "https://jigyasusinghchouhan.github.io/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://jigyasusinghchouhan.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://jigyasusinghchouhan.github.io/projects.html"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#breezestay",
+     "name": "BreezeStay"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#drishti-enterprise",
+     "name": "Drishti Enterprise"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#sutra-monitor",
+     "name": "Sutra Monitor"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#multi-model-ai-infrastructure",
+     "name": "Multi-Model AI Infrastructure"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#django-cicd-aws",
+     "name": "Django CI/CD Platform on AWS"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://jigyasusinghchouhan.github.io/projects.html#timetable-generation-system",
+     "name": "Timetable Generation System (TTGS)"
+    }
+   ]
+  }
+ ]
+}</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        :root {
+            --brand-primary: #7c3aed;
+            /* Violet 600 */
+            --brand-secondary: #d946ef;
+            /* Fuchsia 500 */
+            --bg-canvas: #f8fafc;
+            /* Slate 50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-canvas);
+            color: #1e293b;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .nav-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Animated Backgrounds */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0) 70%);
+            border-radius: 50%;
+            animation: float-bg 20s ease-in-out infinite alternate;
+        }
+
+        .shape-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(217, 70, 239, 0.08) 0%, rgba(217, 70, 239, 0) 70%);
+            border-radius: 50%;
+            animation: float-bg 25s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float-bg {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(5%, 10%) scale(1.1);
+            }
+        }
+
+        /* Floating Icons */
+        .animate-float {
+            animation: float-icon 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-icon 8s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float-icon {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(124, 58, 237, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .icon-container {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover .icon-container {
+            transform: scale(1.1) rotate(5deg) translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.3);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.2);
+            border-color: rgba(124, 58, 237, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .metric-card:hover {
+            border-color: #c4b5fd;
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(124, 58, 237, 0.15), 0 8px 10px -6px rgba(124, 58, 237, 0.1);
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-pill:hover {
+            background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%);
+            border-color: #d8b4fe;
+            color: #7c3aed;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(124, 58, 237, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #7c3aed 0%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #7c3aed 0%, #d946ef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(45deg) translate(-50%, -50%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: rotate(45deg) translate(-100%, -100%);
+            }
+
+            100% {
+                transform: rotate(45deg) translate(100%, 100%);
+            }
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .connect-btn:hover {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Continuous Pulse for Availability Dot */
+        .pulse-dot {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-ring 2s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+
+        @keyframes pulse-ring {
+            100% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+    
+        .dark {
+            --bg-canvas: #0f172a;
+            color: #f8fafc;
+        }
+        .dark .bg-grid {
+            background-image: linear-gradient(to right, rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .dark .glass-card:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(124, 58, 237, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.15);
+        }
+        .dark .metric-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        .dark .metric-card:hover {
+            border-color: #a78bfa;
+        }
+        .dark .skill-pill {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        .dark .skill-pill:hover {
+            background: linear-gradient(135deg, rgba(124,58,237,0.2) 0%, rgba(217,70,239,0.2) 100%);
+            border-color: #a78bfa;
+            color: #e9d5ff;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+        
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <style>details>summary::-webkit-details-marker{display:none} .filter-btn[aria-pressed="true"]{background:#7c3aed;color:#fff;border-color:#7c3aed}</style>
+</head>
+<body class="antialiased">
+    <div class="bg-grid"></div>
+    <nav class="fixed top-0 w-full z-50 glass-nav" aria-label="Primary">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="w-8 h-8 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-sm">J</span>
+                <span class="font-bold tracking-tight text-slate-800 dark:text-slate-100 nav-brand text-lg hidden sm:inline">Jigyasu Singh Chouhan</span>
+            </a>
+            <div class="flex items-center gap-4 sm:gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="index.html#about" class="hover:text-violet-600 hidden sm:inline">About</a>
+                <a href="index.html#experience" class="hover:text-violet-600 hidden sm:inline">Experience</a>
+                <a href="projects.html" class="text-violet-600" aria-current="page">Projects</a>
+                <a href="index.html#contact" class="connect-btn text-white px-4 py-2 rounded-full text-xs font-bold">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-28 pb-20 relative z-10">
+        <header class="max-w-5xl mx-auto px-6 md:px-8 text-center mb-12">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4"><a href="index.html" class="hover:text-violet-600">Home</a> / Projects</nav>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">Projects &amp; case studies</h1>
+            <p class="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">Systems I have designed, built, deployed and operated. Each one is labelled by where it came from, so employer work and independent work are never mixed up.</p>
+            <div class="mt-8 grid sm:grid-cols-2 gap-3 text-left text-sm text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl p-4"><strong class="text-violet-600">Independent</strong>: BreezeStay, Drishti Enterprise and Sutra Monitor are my own products under one body of independent engineering work. They are not Rootle projects.</div>
+                <div class="glass-card rounded-2xl p-4"><strong class="text-blue-600">Professional</strong>: work done in an employer role is marked with the employer. Internal systems have no public code, and figures are only stated where I can support them.</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mt-8" role="group" aria-label="Filter projects by origin"><button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors" aria-pressed="false">All</button><button type="button" data-filter="independent" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors" aria-pressed="false">Independent</button><button type="button" data-filter="handson" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors" aria-pressed="false">Hands-on</button><button type="button" data-filter="professional" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors" aria-pressed="false">Professional</button><button type="button" data-filter="academic" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors" aria-pressed="false">Academic</button></div>
+        </header>
+        <div class="max-w-6xl mx-auto px-6 md:px-8 space-y-10" id="project-list">
+        <article id="breezestay" data-category="independent" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-violet-200/40 to-fuchsia-200/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300"><i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i> Independent</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">Founder &amp; Sole Engineer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">BreezeStay</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">Zero-brokerage rental marketplace for PGs, hostels, shared flats, rooms and flatmate discovery.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">A full-stack SaaS product that I designed, built, deployed and operate end to end: product, application code, cloud infrastructure and delivery pipeline.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">Next.js</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">TypeScript</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">Node.js</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">MongoDB</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">REST APIs</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">AWS</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">Terraform</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">Docker</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">JWT / RBAC</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-violet-600">CI/CD</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><a href="https://breezestay.in" target="_blank" rel="noopener noreferrer" class="connect-btn text-white px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2">Live site: breezestay.in <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i></a><span class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i> Source not public</span></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Sole engineer: architecture, frontend, backend, database, cloud infrastructure, delivery pipeline and production operations.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Owns the whole product lifecycle, from design through deployment, optimisation, production support and feature delivery.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Next.js and TypeScript web application with a Node.js REST API layer backed by MongoDB.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Authentication with JWT and role-based access control separating the different user roles of a marketplace.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>AWS infrastructure (EC2) provisioned as code with Terraform; the application ships as Docker containers.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>CI/CD and deployment automation so releases are repeatable rather than manual.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>AI-powered capabilities and payment integration built into the product.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Designing a multi-role marketplace (listings, seekers, owners) with access control that stays simple to reason about.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Being the only engineer on call: infrastructure has to be reproducible (Terraform) and deployments scripted so one person can operate it safely.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Balancing product velocity with operational discipline across application and infrastructure at the same time.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Product is live and publicly reachable at breezestay.in.</span></li><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>One engineer covers the full stack from application code to Terraform and deployment automation.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Live site and the resume&#x27;s Key Projects entry. Source code is not public, so this page describes architecture at the level of the stack. No traffic, customer, revenue or uptime figures are claimed.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of BreezeStay"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-violet-600">Experience</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Next.js</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">React</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">TypeScript</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Tailwind CSS</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-violet-600">Services</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Node.js REST APIs</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">JWT auth</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Role-based access</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">AI features</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Payments</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-violet-600">Data</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">MongoDB</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-violet-600">Infrastructure</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">AWS EC2</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Docker</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Terraform</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-violet-600">Delivery</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">CI/CD</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Deployment automation</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Monitoring</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="drishti-enterprise" data-category="independent" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-fuchsia-200/40 to-rose-200/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300"><i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i> Independent</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">Creator &amp; Engineer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">Drishti Enterprise</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">AWS observability and infrastructure management platform.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">A dashboard for watching and managing AWS compute and database resources: EC2 and RDS state, CloudWatch metrics, health checks and server lifecycle actions in one place.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">Next.js</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">React</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">TypeScript</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">AWS SDK v3</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">CloudWatch</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">EC2</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">RDS</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">Zod</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-fuchsia-600">Docker</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><a href="https://drishti.breezestay.in" target="_blank" rel="noopener noreferrer" class="connect-btn text-white px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2">Live site: drishti.breezestay.in <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i></a><span class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i> Source not public</span></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Designed and built the platform full stack as an independent project, part of the same independent engineering work as BreezeStay and Sutra Monitor.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Implemented the AWS integrations, dashboards, alerting logic and lifecycle actions.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Built on my own, not for any company or employer.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Next.js / React / TypeScript application using Server Actions to call AWS through AWS SDK v3, keeping credentials server-side.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>EC2 and RDS inventory and state, with CloudWatch metrics feeding infrastructure dashboards.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Server lifecycle management (start, stop, reboot) from the UI instead of the AWS Console.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Automated health monitoring with alerting; Zod for validating inputs at the boundary; packaged with Docker.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Exposing powerful infrastructure actions (stop, reboot) safely: validated inputs and server-side AWS calls only.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Turning raw CloudWatch metrics into health signals that are readable at a glance.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Keeping a multi-resource view (EC2 and RDS) consistent while data comes from several AWS APIs.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Platform is live at drishti.breezestay.in.</span></li><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Lifecycle actions and health checks are available in-app, reducing the need for manual AWS Console operations.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Live site and the resume&#x27;s Key Projects entry. Source code is not public. No fleet size, alert volume or time-saved figures are claimed.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of Drishti Enterprise"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-fuchsia-600">Experience</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Next.js</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">React</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">TypeScript</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Tailwind CSS</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Dashboards</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-fuchsia-600">Server layer</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Server Actions</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Zod validation</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Health checks</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Alerting</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-fuchsia-600">AWS integration</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">AWS SDK v3</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">EC2</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">RDS</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">CloudWatch</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-fuchsia-600">Packaging</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Docker</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="sutra-monitor" data-category="independent" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-200/40 to-teal-200/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300"><i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i> Independent</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">Creator &amp; Engineer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">Sutra Monitor</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">Open-source, agent-based infrastructure monitoring platform.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">Lightweight agents run on servers and report to a central dashboard that shows infrastructure health and resource utilisation.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-emerald-600">Monitoring</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-emerald-600">Observability</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-emerald-600">Agents</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-emerald-600">Dashboard</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-emerald-600">Resource metrics</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><a href="https://sutra.breezestay.in" target="_blank" rel="noopener noreferrer" class="connect-btn text-white px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2">Live site: sutra.breezestay.in <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i></a><span class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i> Repository link coming soon</span></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Creator and engineer of the agents and the central dashboard, part of my independent engineering work alongside BreezeStay and Drishti.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Built on my own, not for any company or employer.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Lightweight server-side monitoring agents collect host resource-utilisation metrics.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Agents communicate with a centralised dashboard that presents server health and observability views.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Detailed implementation notes (transport, storage, language) will be added after the repository is reviewed rather than guessed.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Keeping the agent light enough to run on the servers it observes.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Reliable agent-to-dashboard communication across many hosts.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Platform is live at sutra.breezestay.in and described as open source.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Live site only. The repository was not accessible when this page was written, so no implementation details beyond the project summary are stated and no GitHub link is shown yet.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of Sutra Monitor"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-emerald-600">Hosts</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Monitoring agent on each server</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-emerald-600">Transport</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Agent-to-dashboard communication</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-emerald-600">Central dashboard</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Infrastructure health</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Resource utilisation</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Server monitoring</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="multi-model-ai-infrastructure" data-category="professional" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/40 to-cyan-200/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"><i data-lucide="briefcase" class="w-3.5 h-3.5" aria-hidden="true"></i> Professional · Rootle AI</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">DevOps / AI Infrastructure Engineer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">Multi-Model AI Infrastructure</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">Self-hosted LLM inference on GPU infrastructure for real-time and batch workloads.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">Self-hosted Qwen, Llama, Gemma and Mistral models served with vLLM, with benchmarking used to choose how each workload is served.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">vLLM</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Qwen</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Llama</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Gemma</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Mistral</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">CUDA</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Docker</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">Linux</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-blue-600">GPU</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><span class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i> Source not public</span></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Professional work at Rootle AI (Nov 2025 to Dec 2026), as part of my DevOps role there. I have since left the company. Internal system, so no public code.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Designed the self-hosted inference setup, ran benchmarks and tuned resource utilisation.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>vLLM inference servers running in Docker on CUDA-enabled Linux GPU hosts.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Multi-model serving: several model families available concurrently, with workload-specific routing between them.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Separate treatment of real-time (latency-sensitive) and batch (throughput-oriented) inference.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Benchmarking of latency, throughput, GPU utilisation and cost per workload to drive tuning.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Fitting several models onto limited GPU memory while keeping them concurrently available.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Trading latency against throughput differently for interactive and batch traffic.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Making GPU cost visible so optimisation is measured rather than assumed.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Benchmark methodology covered latency, throughput, GPU utilisation and cost.</span></li><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Benchmark numbers come from employer workloads and are not published on this site.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Resume (Rootle AI role and Key Projects). Internal infrastructure, so there is no public repository or live link. No performance or cost-saving percentages are claimed for this project.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of Multi-Model AI Infrastructure"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-blue-600">Workloads</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Real-time inference</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Batch inference</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-blue-600">Routing</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Workload-specific model routing</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-blue-600">Serving</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">vLLM</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Qwen</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Llama</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Gemma</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Mistral</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-blue-600">Platform</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Docker</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">CUDA</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Linux</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">GPU hosts</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-blue-600">Measurement</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Latency</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Throughput</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">GPU utilisation</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Inference cost</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="django-cicd-aws" data-category="handson" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-amber-200/40 to-orange-200/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"><i data-lucide="wrench" class="w-3.5 h-3.5" aria-hidden="true"></i> Independent · Hands-on build</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">Designer &amp; Engineer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">Django CI/CD Platform on AWS</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">Automated build, quality-check and deployment pipeline for a Django application on AWS.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">A three-tier AWS deployment of a Django app where Jenkins builds, tests, scans and ships Docker images behind NGINX.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">Django</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">Docker</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">Jenkins</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">SonarQube</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">NGINX</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">AWS EC2</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-600">CI/CD</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><span class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i> Source not public</span></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Designed the three-tier architecture and the whole pipeline, from commit to running containers.</span></li><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Independent hands-on build, not employer work.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Three-tier layout: NGINX web tier, Django application tier in Docker, and a data tier, hosted on AWS EC2.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Jenkins pipeline: checkout, build, automated tests, SonarQube code-quality analysis, Docker image build, deployment.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Quality analysis runs inside the pipeline so analysis results gate the deployment.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Separating tiers securely on AWS so only NGINX is exposed.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Wiring SonarQube analysis into Jenkins so quality checks are part of every build.</span></li><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Keeping build and deploy steps repeatable so deployments no longer depend on manual steps.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Deployment time reduced by approximately 50% through CI/CD automation (author-reported estimate, relative to the earlier manual process; no public benchmark).</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Resume Key Projects entry. The repository is not public, so no code is linked. The ~50% figure is approximate and self-reported.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of Django CI/CD Platform on AWS"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-amber-600">Web tier</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">NGINX reverse proxy</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-amber-600">Application tier</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Django</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Docker container</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-amber-600">Data tier</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Database tier on AWS</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-amber-600">Pipeline</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Jenkins</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Build</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Test</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">SonarQube</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Docker build</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Deploy</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="timetable-generation-system" data-category="academic" class="project-card glass-card rounded-[2rem] p-6 md:p-10 relative overflow-hidden scroll-mt-28" itemscope itemtype="https://schema.org/CreativeWork">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-slate-200/50 to-slate-100/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"><i data-lucide="graduation-cap" class="w-3.5 h-3.5" aria-hidden="true"></i> Academic · MCA</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Role: <span itemprop="creator" class="text-slate-700 dark:text-slate-200">Developer</span></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" itemprop="name">Timetable Generation System (TTGS)</h2>
+            <p class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-3" itemprop="description">Web application that generates conflict-free academic timetables.</p>
+            <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">A Django application that automates timetable creation for educational institutions using a genetic algorithm.</p>
+            <div class="flex flex-wrap gap-2 mb-6"><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600">Python</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600">Django</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600">Genetic algorithm</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600">Docker</span><span class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-600">SQLite</span></div>
+            <div class="flex flex-wrap gap-3 mb-6"><a href="https://github.com/Jigyasusinghchouhan/Timetable-Generation-System" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-violet-500 hover:text-violet-600 transition-colors"><i data-lucide="github" class="w-4 h-4" aria-hidden="true"></i> Source on GitHub</a></div>
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+              <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 px-5 py-4 font-bold text-slate-800 dark:text-slate-100">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 flex-shrink-0 text-violet-500" aria-hidden="true"></i> Case study: architecture, challenges and evidence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <div class="px-5 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm md:text-base text-slate-600 dark:text-slate-300">
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">My role and contribution</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>MCA-era project. Included because the repository has working source code and a container build; it is application work, not infrastructure work.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Architecture and implementation</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Django application (models, views, forms, templates) with a genetic-algorithm approach to hard and soft scheduling constraints, as described in the README.</span></li><li class="flex gap-3"><i data-lucide="layers" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Dockerfile based on python:3.9-slim that installs dependencies and serves the app on port 8000.</span></li></ul></section>
+                </div>
+                <div class="space-y-6">
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Key technical challenges</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="mountain" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Encoding scheduling constraints so generated timetables avoid conflicts.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Engineering outcomes</h3><ul class="space-y-2"><li class="flex gap-3"><i data-lucide="badge-check" class="w-4 h-4 mt-1 flex-shrink-0 text-violet-500" aria-hidden="true"></i><span>Repository contains a runnable Django project with a Dockerfile and a README describing the algorithm.</span></li></ul></section>
+                  <section><h3 class="font-bold text-slate-900 dark:text-white mb-2">Evidence basis</h3><p class="text-sm italic">Verified by reading the public repository: Django project source, Dockerfile and README. No usage or accuracy figures are claimed.</p></section>
+                </div>
+                <div class="lg:col-span-2"><h3 class="font-bold text-slate-900 dark:text-white mb-2">Stack at a glance</h3><figure class="mt-2"><div class="space-y-2" role="img" aria-label="Layer map of Timetable Generation System (TTGS)"><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-slate-600">Application</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Django</span><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Genetic algorithm</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-slate-600">Data</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">SQLite</span></div></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="sm:w-36 flex-shrink-0 text-xs font-bold uppercase tracking-widest mono text-slate-600">Packaging</div><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Dockerfile (python:3.9-slim)</span></div></div></div><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</figcaption></figure></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        </div>
+        <section class="max-w-4xl mx-auto px-6 md:px-8 mt-16 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p>More code lives on <a class="text-violet-600 font-semibold" href="https://github.com/Jigyasusinghchouhan" target="_blank" rel="noopener noreferrer">GitHub</a>. I only list repositories that contain real implementations, so empty repositories, README-only projects and coursework are left out.</p>
+            <p class="mt-4"><a href="index.html" class="font-bold text-violet-600">&larr; Back to portfolio</a></p>
+        </section>
+    </main>
+    <script>
+        lucide.createIcons();
+        (function () {
+            var btns = document.querySelectorAll('.filter-btn'), cards = document.querySelectorAll('.project-card');
+            function apply(f) {
+                btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+                cards.forEach(function (c) { c.hidden = !(f === 'all' || c.dataset.category === f); });
+            }
+            btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+            apply('all');
+            // open the case study when arriving from an anchor link
+            function openHash() {
+                var t = location.hash && document.querySelector(location.hash);
+                if (t) { var d = t.querySelector('details'); if (d) d.open = true; }
+            }
+            openHash(); window.addEventListener('hashchange', openHash);
+        })();
+    </script>
+</body>
+</html>
