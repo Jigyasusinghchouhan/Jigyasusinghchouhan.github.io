@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Generate the static site: index.html, projects.html, 404.html, sitemap.xml, robots.txt.
+
+    python3 scripts/build_site.py
+
+Styles live in assets/site.css and behaviour in assets/site.js (no CDN, no build tooling).
+Project content lives in scripts/projects_data.py. Only state facts you can support.
+
+The contact address is not stored in this script. It comes from the CONTACT_EMAIL
+environment variable, or else from the mailto: link already published in index.html.
+"""
+import html
+import json
+import os
+import re
+from pathlib import Path
+
+from projects_data import CATS, PROJECTS
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://jigyasusinghchouhan.github.io"
+CREDLY = "https://www.credly.com/badges/4d9b1f2b-e49f-4742-b7d5-4d13f0afee01/public_url"
+LINKEDIN = "https://www.linkedin.com/in/jigyasusinghchouhan/"
+GITHUB = "https://github.com/Jigyasusinghchouhan"
+FORM = "https://formspree.io/f/mqazqjyl"
+e = html.escape
+
+
+def contact_address():
+    env = os.environ.get("CONTACT_EMAIL")
+    if env:
+        return env
+    found = re.search(r'mailto:([^"?]+)', (ROOT / "index.html").read_text())
+    if not found:
+        raise SystemExit("Set CONTACT_EMAIL (no mailto: link found in index.html).")
+    return found.group(1)
+
+
+CONTACT = contact_address()
+
+ICONS = {
+    "github": '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+    "mail": '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "ext": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    "down": '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+    "chev": '<path d="m6 9 6 6 6-6"/>',
+    "lock": '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
+}
+
+
+def ic(name, cls=""):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def head(title, desc, path, extra=""):
+    url = f"{SITE}/{path}"
+    return f'''<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="author" content="Jigyasu Singh Chouhan">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jigyasu Singh Chouhan">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jigyasu Singh Chouhan, DevOps, Platform and SRE Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/images/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<link rel="stylesheet" href="assets/site.css">
+{extra}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+
+def nav(active):
+    def a(href, label, key):
+        cur = ' aria-current="page"' if key == active else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    return f'''<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Home"><span class="logo">J</span><span>Jigyasu Singh Chouhan</span></a>
+  <nav class="links" id="nav-links" aria-label="Primary">
+    {a("index.html#about", "About", "about")}{a("index.html#skills", "Skills", "skills")}{a("projects.html", "Projects", "projects")}{a("index.html#experience", "Experience", "experience")}{a("index.html#contact", "Contact", "contact")}
+  </nav>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme">{ic("sun")}</button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">{ic("menu")}</button>
+  </div>
+</div></header>
+'''
+
+
+def footer():
+    return f'''<footer><div class="wrap">
+  <div class="social">
+    <a href="{GITHUB}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{ic("github")}</a>
+    <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{ic("linkedin")}</a>
+    <a href="mailto:{CONTACT}" aria-label="Email">{ic("mail")}</a>
+  </div>
+  <p>&copy; 2026 Jigyasu Singh Chouhan &middot; Built with HTML, CSS and a healthy fear of Friday deploys.</p>
+  <p><a href="projects.html">Projects</a> &middot; <a href="Jigyasu%20Singh%20Chouhan_2026.pdf">Resume (PDF)</a></p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+
+def tags(items):
+    return "".join(f'<span class="tag">{e(t)}</span>' for t in items)
+
+
+def badge(p):
+    name, _, _ = CATS[p["cat"]]
+    return f'<span class="badge b-{p["cat"]}">{e(name)}</span>'
+
+
+def featured_card(p):
+    return f'''<a class="card rv" href="projects.html#{p["slug"]}">
+  {badge(p)}
+  <h3>{e(p["name"])}</h3>
+  <div class="role">{e(p["role"])}</div>
+  <p style="margin:0;color:var(--muted)">{e(p["purpose"])}</p>
+  <div class="tags">{tags(p["tags"][:5])}</div>
+  <span class="more">Read case study {ic("arrow")}</span>
+</a>'''
+
+
+TERM_LINES = [
+    ("$ whoami", "jigyasu  (devops, platform, sre, gpu whisperer)"),
+    ("$ cat /etc/motto", "automate everything that introduces human error"),
+    ("$ kubectl get coffee", 'error: the server doesn\'t have a resource type "coffee"'),
+    ("$ ./deploy.sh --day=friday", "nice try. fridays are for reading dashboards, not shipping."),
+    ("$ vllm serve --multi-model", "all models loaded. the GPU is fine. the GPU is always fine."),
+    ("$ echo $STATUS", "open to DevOps / Platform / SRE roles  (Pune, Bangalore, Remote)"),
+]
+STAGES = ["git push", "build", "test", "sonarqube", "docker", "deploy", "prod"]
+
+SKILLS = [
+    ("Cloud", ["AWS (EC2, ECS, EKS, S3, RDS, ALB, VPC, IAM, Route53, CloudWatch)", "Azure", "Cloudflare"]),
+    ("CI/CD & IaC", ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Terraform", "SonarQube", "Maven"]),
+    ("Containers", ["Docker", "Kubernetes", "AWS ECS / EKS", "NGINX"]),
+    ("Observability", ["Prometheus", "Grafana", "CloudWatch", "New Relic"]),
+    ("AI Infrastructure", ["vLLM", "GPU infrastructure", "CUDA", "Multi-model serving", "Inference benchmarking"]),
+    ("Distributed Systems", ["Redis", "RabbitMQ", "Celery", "Event-driven design", "Async workers"]),
+    ("Security & Compliance", ["IAM roles & policies", "Secrets management", "Git branch protection", "ISO 27001 / SOC 2 support"]),
+    ("Languages & Data", ["Python", "Bash", "TypeScript", "SQL", "PostgreSQL", "MySQL", "MongoDB"]),
+]
+
+EXPERIENCE = [
+    ("NOV 2025 — 1 DEC 2026", "Associate DevOps Engineer", "Rootle Voconv Private Limited",
+     ["Operated cloud, hybrid and GPU infrastructure for production AI and platform workloads.",
+      "Managed AWS and hybrid infrastructure supporting 18+ production and 10+ staging servers.",
+      "Operated GPU-based vLLM inference for several open-weight LLMs, benchmarking latency, throughput, utilisation and cost.",
+      "Built asynchronous Redis, RabbitMQ and Celery workflows; automated 15+ production deployments and reduced AWS costs by about 40%.",
+      "Delivered observability, access governance, database recovery and audit support for ISO 27001 and SOC 2 initiatives."],
+     ["AWS", "vLLM", "GPU ops", "Jenkins", "GitHub Actions"]),
+    ("JUL 2025 — OCT 2025", "DevOps Engineer", "Vrinsoft Technology Pvt. Ltd.",
+     ["Supported infrastructure and deployments for 5+ production applications on AWS.",
+      "Built CI/CD pipelines with Jenkins, GitHub Actions and GitLab CI/CD, including standardised build, test, deploy and rollback workflows.",
+      "Implemented AWS ECS and Auto Scaling, added SonarQube quality gates and managed Docker production deployments."],
+     ["AWS ECS", "Jenkins", "Docker", "SonarQube"]),
+    ("DEC 2023 — JUN 2025", "DevOps Engineer", "Sigma Solve, Inc.",
+     ["Delivered DevOps and infrastructure work across 30+ client projects, with 10+ production deployments and support for 10+ live applications.",
+      "Designed CI/CD and release workflows for Python, Node.js, PHP, .NET, AI/ML and JavaScript applications.",
+      "Deployed distributed services and configured Grafana, Prometheus, CloudWatch and New Relic, DevSecOps controls and database operations."],
+     ["GitLab CI", "Prometheus", "Grafana", "SonarQube"]),
+]
+
+PERSON_LD = {
+    "@context": "https://schema.org", "@type": "Person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
+    "image": SITE + "/images/about-me.png", "jobTitle": "DevOps, Platform & SRE Engineer",
+    "description": "DevOps and Platform Engineer with 3 years of experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
+    "sameAs": [GITHUB, LINKEDIN],
+    "knowsAbout": ["AWS", "Microsoft Azure", "Kubernetes", "Terraform", "DevSecOps", "CI/CD", "ISO 27001", "SOC 2", "vLLM", "Redis", "RabbitMQ", "Celery"],
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+                      "credentialCategory": "Professional Certification", "validFrom": "2026-12-05",
+                      "recognizedBy": {"@type": "Organization", "name": "Amazon Web Services (AWS)"}, "url": CREDLY},
+}
+
+
+def index_page():
+    desc = ("Jigyasu Singh Chouhan is a DevOps, Platform and SRE Engineer with 3 years of experience, AWS Certified Solutions Architect - Associate, "
+            "building and operating cloud infrastructure, CI/CD, DevSecOps and production AI infrastructure.")
+    out = head("Jigyasu Singh Chouhan | DevOps, Platform & SRE Engineer", desc, "",
+               f'<script type="application/ld+json">{json.dumps(PERSON_LD)}</script>')
+    out += nav("")
+    term = "".join(
+        f'<div class="l l{i}"><span class="c">{e(c)}</span><span class="o">{e(o)}</span></div>' for i, (c, o) in enumerate(TERM_LINES))
+    stages = '<div class="stage-line"></div>'.join(
+        f'<div class="stage" style="--i:{i}">{e(s)}</div>' for i, s in enumerate(STAGES))
+    skills = "".join(f'<div class="card skill rv"><h3>{e(n)}</h3><div class="tags">{tags(items)}</div></div>' for n, items in SKILLS)
+    featured = "".join(featured_card(p) for p in PROJECTS if p["slug"] != "timetable-generation-system")
+    exp = "".join(
+        f'<div class="tl-item rv"><div class="tl-date">{d}</div><h3>{e(r)}</h3><div class="co">{e(c)}</div>'
+        f'<ul class="ticks">{"".join(f"<li><span>{e(b)}</span></li>" for b in bl)}</ul>'
+        f'<div class="tags" style="margin-top:12px">{tags(tg)}</div></div>'
+        for d, r, c, bl, tg in EXPERIENCE)
+    out += f'''<main id="main">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <img class="avatar" src="images/about-me.png" width="88" height="88" alt="Portrait of Jigyasu Singh Chouhan">
+      <div class="eyebrow">Pune / Bangalore &middot; open to remote</div>
+      <h1><span class="grad">Jigyasu Singh Chouhan</span></h1>
+      <p class="role">DevOps, Platform &amp; SRE Engineer. I design, build, deploy and operate real systems on AWS.</p>
+      <div class="typed" aria-hidden="true">$ <span>automate --everything --pray-never</span></div>
+      <div class="cta">
+        <a class="btn primary" href="projects.html">View projects {ic("arrow")}</a>
+        <a class="btn" href="Jigyasu%20Singh%20Chouhan_2026.pdf">{ic("down")} Resume</a>
+        <a class="btn" href="#contact">{ic("mail")} Contact</a>
+      </div>
+      <div class="chips"><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Kubernetes &middot; Terraform &middot; CI/CD</span><span class="chip">Production AI infrastructure</span></div>
+    </div>
+    <div class="term hero-art" aria-label="Animated terminal">
+      <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
+      <div class="term-body">{term}</div>
+    </div>
+  </div>
+  <div class="pipe" role="img" aria-label="Animated pipeline from git push to production">
+    <div class="pipe-title">commit to production, no humans harmed</div>
+    <div class="stages">{stages}</div>
+    <div class="pipe-cap">all stages green. nobody touched the console. go get chai.</div>
+  </div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><b class="grad">18+ / 10+</b><span>production / staging servers managed</span></div>
+    <div class="stat"><b class="grad" data-count="15" data-suf="+">15+</b><span>production deployments automated</span></div>
+    <div class="stat"><b class="grad" data-count="40" data-pre="~" data-suf="%">~40%</b><span>AWS cost reduction through right-sizing and governance</span></div>
+    <div class="stat"><b class="grad" data-count="50" data-pre="~" data-suf="%">~50%</b><span>faster deploys in my Django CI/CD project</span></div>
+    <div class="stat"><b class="grad" data-count="30" data-suf="+">30+</b><span>client projects delivered</span></div>
+  </div>
+  <p class="fine">Figures come from my resume and are approximate where marked. Server counts and cost savings are from a past employer role; the ~50% figure is self-reported from an independent project.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">01 / about</div><h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from December 2023 through December 2026.</p></div>
+  <div class="two">
+    <div class="card rv"><ul class="ticks">
+      <li><span>Manage production infrastructure across <b>AWS and Azure</b> with Docker, Kubernetes, Terraform and Infrastructure as Code.</span></li>
+      <li><span>Build and operate CI/CD with <b>Jenkins, GitHub Actions and GitLab CI/CD</b>, with a focus on DevSecOps and cloud security.</span></li>
+      <li><span>Use monitoring and observability tooling, and have supported infrastructure controls for <b>ISO 27001 and SOC 2</b>.</span></li>
+      <li><span>Operate GPU-based <b>vLLM</b> serving and distributed workloads with Redis, RabbitMQ and Celery.</span></li>
+      <li><span>Founded <b>BreezeStay</b> and built <b>Drishti Enterprise</b> and <b>Sutra Monitor</b> independently.</span></li>
+    </ul></div>
+    <div class="grid">
+      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent)">Production experience</h3><ul class="ticks"><li>Incident handling and P1/P2 support</li><li>High availability and auto-scaling</li><li>Reliability engineering</li><li>Production infrastructure ownership</li></ul></div>
+      <div class="card rv"><h3 class="mono" style="font-size:.95rem;color:var(--accent)">Current focus</h3><ul class="ticks"><li>AI infrastructure and GPU optimisation</li><li>Platform engineering</li><li>DevSecOps integration</li><li>Scalable distributed systems</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">02 / skills</div><h2>Technical arsenal</h2><p>What I use day to day, grouped by job to be done.</p></div>
+  <div class="grid g3">{skills}</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">03 / projects</div><h2>Systems I have built and operated</h2><p>Independent products are kept separate from employer work. Each card opens a case study with architecture, challenges and what the evidence supports.</p></div>
+  <div class="grid g3">{featured}</div>
+  <p style="text-align:center;margin-top:32px"><a class="btn primary" href="projects.html">View all projects and case studies {ic("arrow")}</a></p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">04 / experience</div><h2>Professional timeline</h2></div>
+  <div class="tl">{exp}</div>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">05 / certifications</div><h2>Credentials</h2></div>
+  <div class="grid g3">
+    <div class="card rv"><span class="badge b-independent">Certified</span><h3>AWS Certified Solutions Architect &ndash; Associate (SAA-C03)</h3><p style="color:var(--muted);margin:0">Amazon Web Services &middot; Passed 5 December 2026</p><a class="more" href="{CREDLY}" target="_blank" rel="noopener noreferrer">Verify on Credly {ic("ext")}</a></div>
+    <div class="card rv"><span class="badge b-academic">Graduate</span><h3>AWS Academy Cloud Architecting</h3><p style="color:var(--muted);margin:0">AWS Academy</p></div>
+    <div class="card rv"><span class="badge b-academic">Completed</span><h3>AWS Cloud Technical Essentials</h3><p style="color:var(--muted);margin:0">edX / AWS</p></div>
+  </div>
+</div></section>
+
+<section id="shell"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">06 / shell</div><h2>Poke around the terminal</h2><p>A tiny shell, because every DevOps portfolio needs one. Try <code class="mono">help</code>, <code class="mono">joke</code> or <code class="mono">coffee</code>.</p></div>
+  <div class="shell rv">
+    <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
+    <div class="shell-body"><div class="out">Welcome. Type <b>help</b> to see commands.</div><div id="shell-out"></div></div>
+    <label class="shell-in"><span>$</span><input id="shell-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="help"></label>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-head rv"><div class="eyebrow">07 / contact</div><h2>Let&rsquo;s build something reliable</h2><p>Open to DevOps, Platform and SRE roles. Reach out about cloud infrastructure, DevSecOps or production AI infrastructure.</p></div>
+  <div class="two">
+    <form class="card rv" action="{FORM}" method="POST">
+      <label>Name<input name="name" type="text" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn primary" type="submit" style="justify-content:center">Send message {ic("arrow")}</button>
+    </form>
+    <div class="card rv kv">
+      <div><b>Email</b><a href="mailto:{CONTACT}">{CONTACT}</a></div>
+      <div><b>Location</b>Pune, India (available for remote)</div>
+      <div><b>Links</b><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div><b>Resume</b><a href="Jigyasu%20Singh%20Chouhan_2026.pdf">Download PDF</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+'''
+    return out + footer()
+
+
+def links_for(p):
+    out = []
+    if p["live"]:
+        host = p["live"].replace("https://", "").rstrip("/")
+        out.append(f'<a class="btn primary" href="{e(p["live"])}" target="_blank" rel="noopener noreferrer">Live site: {e(host)} {ic("ext")}</a>')
+    if p["repo"]:
+        out.append(f'<a class="btn" href="{e(p["repo"])}" target="_blank" rel="noopener noreferrer">{ic("github")} Source on GitHub</a>')
+    elif p["slug"] == "sutra-monitor":
+        out.append(f'<span class="pill">{ic("clock")} Repository link coming soon</span>')
+    else:
+        out.append(f'<span class="pill">{ic("lock")} Source not public</span>')
+    return "".join(out)
+
+
+def li(items):
+    return "".join(f"<li><span>{e(i)}</span></li>" for i in items)
+
+
+def project_card(p):
+    layers = "".join(f'<div class="layer"><b>{e(n)}</b><div class="tags">{tags(cs)}</div></div>' for n, cs in p["layers"])
+    return f'''<article id="{p["slug"]}" class="card proj rv" data-category="{p["cat"]}">
+  {badge(p)} <span class="role" style="margin-left:8px">Role: {e(p["role"])}</span>
+  <h2>{e(p["name"])}</h2>
+  <p class="purpose">{e(p["purpose"])}</p>
+  <p class="sum">{e(p["summary"])}</p>
+  <div class="tags">{tags(p["tags"])}</div>
+  <div class="links-row">{links_for(p)}</div>
+  <details class="case"><summary><span>Case study: architecture, challenges and evidence</span>{ic("chev")}</summary>
+    <div class="case-body">
+      <div><section><h3>My role and contribution</h3><ul>{li(p["contribution"])}</ul></section><br><section><h3>Architecture and implementation</h3><ul>{li(p["architecture"])}</ul></section></div>
+      <div><section><h3>Key technical challenges</h3><ul>{li(p["challenges"])}</ul></section><br><section><h3>Engineering outcomes</h3><ul>{li(p["outcomes"])}</ul></section><br><section><h3>Evidence basis</h3><p class="ev">{e(p["evidence"])}</p></section></div>
+      <div class="case-wide"><h3>Stack at a glance</h3><div class="layers" role="img" aria-label="Layer map of {e(p["name"])}">{layers}</div><p class="ev" style="margin-top:8px">Layer map derived from the stack and my description of the project. It is not a network or deployment diagram.</p></div>
+    </div>
+  </details>
+</article>'''
+
+
+def projects_page():
+    title = "Projects & Case Studies | Jigyasu Singh Chouhan, DevOps & Platform Engineer"
+    desc = ("Engineering case studies by Jigyasu Singh Chouhan: BreezeStay, Drishti Enterprise, Sutra Monitor, "
+            "multi-model GPU inference infrastructure and a Django CI/CD platform on AWS.")
+    url = f"{SITE}/projects.html"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
+         "author": {"@type": "Person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": url}]},
+        {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{url}#{p['slug']}", "name": p["name"]} for i, p in enumerate(PROJECTS)]}]}
+    out = head(title, desc, "projects.html", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+    out += nav("projects")
+    filters = "".join(
+        f'<button type="button" class="filter-btn" data-filter="{k}" aria-pressed="false">{l}</button>'
+        for k, l in [("all", "All"), ("independent", "Independent"), ("handson", "Hands-on"), ("professional", "Professional"), ("academic", "Academic")])
+    cards = "".join(project_card(p) for p in PROJECTS)
+    out += f'''<main id="main">
+<section class="hero" style="padding-bottom:24px"><div class="wrap" style="text-align:center">
+  <div class="eyebrow">projects</div>
+  <h1><span class="grad">Projects &amp; case studies</span></h1>
+  <p class="note">Systems I have designed, built, deployed and operated. Each one is labelled by where it came from, so employer work and independent work are never mixed up.</p>
+  <div class="grid g2" style="max-width:860px;margin:26px auto 0;text-align:left">
+    <div class="card"><b style="color:#c4b5fd">Independent</b><p style="margin:6px 0 0;color:var(--muted)">BreezeStay, Drishti Enterprise and Sutra Monitor are my own products. They are not employer projects.</p></div>
+    <div class="card"><b style="color:#7dd3fc">Professional</b><p style="margin:6px 0 0;color:var(--muted)">Work done in an employer role is marked as professional, without company details. Internal systems have no public code, and figures appear only where I can support them.</p></div>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects by origin">{filters}</div>
+</div></section>
+<section style="padding-top:24px"><div class="wrap grid" id="project-list">{cards}</div></section>
+<section style="padding-top:0"><div class="wrap"><p class="note">More code lives on <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>. I only list repositories that contain real implementations, so empty repositories, README-only projects and coursework are left out.</p><p class="note"><a href="index.html">&larr; Back to portfolio</a></p></div></section>
+</main>
+'''
+    return out + footer()
+
+
+def not_found():
+    out = head("Page not found | Jigyasu Singh Chouhan", "This page could not be found.", "404.html", '<meta name="robots" content="noindex">')
+    out = out.replace('href="assets/site.css"', 'href="/assets/site.css"')
+    out += nav("").replace('href="index.html', 'href="/index.html').replace('href="projects.html', 'href="/projects.html')
+    out += f'''<main id="main"><section class="hero"><div class="wrap" style="text-align:center">
+<div class="eyebrow">error 404</div><h1><span class="grad">Page not found</span></h1>
+<p class="note">This route returned <code class="mono">404</code>. Unlike my pipelines, it did not roll back automatically.</p>
+<p><a class="btn primary" href="/index.html">Back to portfolio {ic("arrow")}</a></p></div></section></main>
+'''
+    foot = footer().replace('src="assets/site.js"', 'src="/assets/site.js"').replace('href="projects.html"', 'href="/projects.html"').replace('href="Jigyasu', 'href="/Jigyasu')
+    return out + foot
+
+
+def main():
+    # build all pages in memory first: index.html is read for the contact address above
+    pages = {"index.html": index_page(), "projects.html": projects_page(), "404.html": not_found()}
+    for name, content in pages.items():
+        (ROOT / name).write_text(content)
+    urls = [SITE + "/", SITE + "/projects.html"]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+
+
+if __name__ == "__main__":
+    main()

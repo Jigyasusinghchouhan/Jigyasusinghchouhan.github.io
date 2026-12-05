@@ -1,28 +1,34 @@
-# Jigyasu Singh Chouhan — Portfolio
+# Jigyasu Singh Chouhan: Portfolio
 
-Static engineering portfolio published with GitHub Pages at <https://jigyasusinghchouhan.github.io/>.
+DevOps, Platform and SRE engineer portfolio. Live at https://jigyasusinghchouhan.github.io/
 
-## Local development
+## What is here
 
-The site is served from `index.html`; there is no JavaScript build step.
+- `index.html`: home page (hero, about, skills, project cards, experience, certifications, shell, contact)
+- `projects.html`: project case studies with an independent / professional / academic filter
+- `404.html`, `sitemap.xml`, `robots.txt`
+- `assets/site.css`, `assets/site.js`: the whole design system and behaviour. No framework, no CDN, no build tooling.
+- `images/`: portrait and social-share image
+- `generate_resume.py`: regenerates the resume PDF (`pip install -r requirements-resume.txt`)
 
-```sh
-python3 -m http.server 8000
+## Editing content
+
+Pages are generated, so edit the source and rebuild instead of editing the HTML by hand:
+
+```bash
+python3 scripts/build_site.py
 ```
 
-Open <http://localhost:8000>. The page uses Tailwind CSS, Lucide, AOS, and web fonts from their hosted CDNs.
+- Project content: `scripts/projects_data.py`
+- Home page copy, skills and experience: `scripts/build_site.py`
+- Styling: `assets/site.css`
 
-## Resume
+Every project has an `evidence` field. Do not add metrics, customers or uptime claims without a source.
 
-`generate_resume.py` is the source for `Jigyasu Singh Chouhan_2026.pdf`. To regenerate the ATS-friendly PDF:
+## Design notes
 
-```sh
-python3 -m pip install -r requirements-resume.txt
-python3 generate_resume.py
-```
+Dark "infra" theme by default with a light-theme toggle (saved in `localStorage`). System font stack, so no font downloads. Animations respect `prefers-reduced-motion`. Independent projects, employer work and academic work are labelled separately.
 
-The resume reflects approximately three years of experience from December 2023 and the AWS Certified Solutions Architect – Associate (SAA-C03), passed 5 December 2026. Credential verification: <https://www.credly.com/badges/4d9b1f2b-e49f-4742-b7d5-4d13f0afee01/public_url>.
+## Deploy
 
-## Portfolio content
-
-The portfolio presents professional experience, skills, certifications, and the BreezeStay, Drishti Enterprise, Sutra Monitor, Multi-Model AI Infrastructure, Django CI/CD Platform on AWS, and Timetable Generation System projects. Project claims are limited to the information in the page and resume.
+GitHub Pages serves the repository root from `main`. Push and it is live. See `DEPLOYMENT.md`.
