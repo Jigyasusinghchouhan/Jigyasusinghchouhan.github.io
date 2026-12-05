@@ -24,10 +24,11 @@ PROJECTS = [
             "Authentication with JWT and role-based access control separating the different user roles of a marketplace.",
             "AWS infrastructure (EC2) provisioned as code with Terraform; the application ships as Docker containers.",
             "CI/CD and deployment automation so releases are repeatable rather than manual.",
-            "AI-powered capabilities and payment integration built into the product.",
+            "AI-powered capabilities built into the product.",
+            "Payments are handled through manual UPI or bank transfer, with payment proof submitted for verification. No third-party payment gateway is integrated.",
         ],
         layers=[("Experience", ["Next.js", "React", "TypeScript", "Tailwind CSS"]),
-                ("Services", ["Node.js REST APIs", "JWT auth", "Role-based access", "AI features", "Payments"]),
+                ("Services", ["Node.js REST APIs", "JWT auth", "Role-based access", "AI features", "Manual UPI / bank-transfer verification"]),
                 ("Data", ["MongoDB"]),
                 ("Infrastructure", ["AWS EC2", "Docker", "Terraform"]),
                 ("Delivery", ["CI/CD", "Deployment automation", "Monitoring"])],
@@ -101,7 +102,7 @@ PROJECTS = [
         outcomes=[
             "Platform is live at sutra.breezestay.in and described as open source.",
         ],
-        evidence="Live site only. The repository was not accessible when this page was written, so no implementation details beyond the project summary are stated and no GitHub link is shown yet.",
+        evidence="Live site only. No implementation details beyond the project summary are stated, and no repository link is published; source access is available on request by email.",
     ),
     dict(
         slug="multi-model-ai-infrastructure", cat="professional", icon="cpu", accent="blue",

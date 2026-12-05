@@ -192,3 +192,13 @@ PASS. `index.html`, `projects.html` and `404.html` were loaded at 320, 375, 390,
 ## 12. Approval
 
 No changes have been made to the website, resume or profile repo. Tell me which fixes to apply (for example "1, 2, 6, 7, 8, 12") and I will implement only those and re-verify.
+
+## 13. Post-audit updates (applied after approval)
+
+| Item | Change | Files |
+|---|---|---|
+| LinkedIn URL (section 2, FAIL) | All references now use `https://www.linkedin.com/in/jigyasusinghchouhan/` (no tracking parameters). Site, resume and generator already matched; the profile README was corrected. | `Jigyasusinghchouhan/README.md:6,318` |
+| BreezeStay payments (new finding) | Removed "payment integration" and the "Payments" label. Case study and resume now say payments are handled through manual UPI or bank transfer with payment proof submitted for verification, and that no third-party payment gateway is integrated. Resume PDF regenerated. | `scripts/projects_data.py` (BreezeStay architecture and layers), `generate_resume.py:343`, `projects.html`, `Jigyasu Singh Chouhan_2026.pdf` |
+| Sutra Monitor (section 4) | No repository link. The card now shows "Source on request" with the contact email instead of "Repository link coming soon". | `scripts/build_site.py`, `scripts/projects_data.py`, `projects.html` |
+
+Still open from the audit: all other items, including the live-site checks that were NOT VERIFIED.

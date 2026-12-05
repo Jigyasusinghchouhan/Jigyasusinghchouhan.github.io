@@ -335,7 +335,7 @@ def links_for(p):
     if p["repo"]:
         out.append(f'<a class="btn" href="{e(p["repo"])}" target="_blank" rel="noopener noreferrer">{ic("github")} Source on GitHub</a>')
     elif p["slug"] == "sutra-monitor":
-        out.append(f'<span class="pill">{ic("clock")} Repository link coming soon</span>')
+        out.append(f'<a class="btn" href="mailto:{CONTACT}">{ic("mail")} Source on request: {CONTACT}</a>')
     else:
         out.append(f'<span class="pill">{ic("lock")} Source not public</span>')
     return "".join(out)

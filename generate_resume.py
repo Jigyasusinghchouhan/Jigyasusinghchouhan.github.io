@@ -340,8 +340,8 @@ projects = [
             "Founded and operate a zero-brokerage rental marketplace, independently "
             "owning product design, development, deployment and production support.",
             "Built the application, authentication, database, APIs, cloud infrastructure, "
-            "CI/CD and monitoring; implemented role-based access, payment integration "
-            "and responsive UI.",
+            "CI/CD and monitoring; implemented role-based access, manual UPI or bank-transfer "
+            "payment verification (no payment gateway) and responsive UI.",
         ],
     ),
     (
