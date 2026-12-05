@@ -1,8 +1,8 @@
 /* Portfolio design system. Light, warm-neutral theme: ink and cream with one coral-red accent. No gradients, no build step. */
 :root{
   --bg:#faf8f3;--bg2:#f3f0e8;--surface:#ffffff;--surface2:#f6f3ec;--border:#e4dfd3;--border2:#cfc8b8;
-  --text:#1c1917;--muted:#52606d;--faint:#7b8794;
-  --accent:#cf4129;--accent-dark:#9f2f1c;--ink:#1c1917;--ok:#2f855a;
+  --text:#1c1917;--muted:#52606d;--faint:#5f6b7a;
+  --accent:#b83621;--accent-dark:#9f2f1c;--ink:#1c1917;--ok:#2f855a;
   --shadow:0 6px 24px -12px rgba(31,41,51,.25);
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;

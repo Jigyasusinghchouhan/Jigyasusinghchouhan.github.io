@@ -380,17 +380,26 @@ projects = [
     ),
     (
         "Timetable Generation System",
-        "Python, MySQL, Docker, HTML, CSS, JavaScript",
+        "Python, SQLite, Docker, HTML, CSS, JavaScript",
         [
             "Developed an automated timetable generation system for educational "
             "institutions, reducing manual scheduling through optimization algorithms.",
         ],
     ),
 ]
+PROJECT_LINKS = {
+    "BreezeStay": "https://breezestay.in",
+    "Drishti": "https://drishti.breezestay.in",
+    "Sutra Monitor": "https://sutra.breezestay.in",
+}
 for title, technologies, details in projects:
     story.append(paragraph(title, "ResumeProject"))
-    if technologies:
-        story.append(paragraph(technologies, "ResumeTech"))
+    link = next((u for k, u in PROJECT_LINKS.items() if title.startswith(k)), None)
+    if technologies or link:
+        markup = escape(technologies) if technologies else ""
+        if link:
+            markup += (" | " if markup else "") + f'<link href="{link}" color="#9f2f1c">{link.split("//")[1]}</link>'
+        story.append(Paragraph(markup, styles["ResumeTech"]))
     story.extend(bullet(detail) for detail in details)
 
 story.append(section("Certification"))
