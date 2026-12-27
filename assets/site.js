@@ -262,4 +262,31 @@
     }
     loop();
   }
+
+  /* reveal fallback: never leave content hidden after fast scrolls or jumps */
+  var sweep = function () {
+    document.querySelectorAll(".rv:not(.in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) el.classList.add("in");
+    });
+  };
+  window.addEventListener("scroll", sweep, { passive: true });
+  window.addEventListener("hashchange", sweep);
+  setTimeout(sweep, 1200);
+
+  /* cursor glow + magnetic buttons (fine pointers) */
+  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+    var glow = document.createElement("div"); glow.className = "cursor-glow"; glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    window.addEventListener("pointermove", function (e) {
+      glow.style.opacity = "1"; glow.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    }, { passive: true });
+    document.querySelectorAll(".btn.primary, .btn.amber").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
 })();

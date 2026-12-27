@@ -316,7 +316,7 @@ def index_page():
   </div>
 </div></section>
 
-<section id="about"><div class="wrap">
+<section id="about"><svg class="reel" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="10"/><circle cx="60" cy="24" r="12"/><circle cx="60" cy="96" r="12"/><circle cx="24" cy="60" r="12"/><circle cx="96" cy="60" r="12"/></svg><div class="wrap">
   <div class="sec-head rv">{slate("01","about")}<h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from November 2023 to today, now back at Sigma Solve where I started.</p></div>
   <div class="two">
     <div class="card rv"><ul class="ticks">
@@ -336,6 +336,33 @@ def index_page():
 <section id="skills"><div class="wrap">
   <div class="sec-head rv">{slate("02","skills")}<h2>Technical arsenal</h2><p>What I use day to day, grouped by job to be done.</p></div>
   <div class="grid g3">{skills}</div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+  <div class="sec-head rv">{slate("--","interlude")}<h2>The loop <span class="grad">I work in</span></h2><p>An illustration of the delivery loop and a typical request path. These are generic diagrams to show how I think about systems, not diagrams of a specific production system.</p></div>
+  <div class="diag">
+    <div class="card rv"><h3 class="mono" style="font-size:.95rem">Continuous delivery loop</h3>
+      <ol class="steps" aria-label="Delivery loop steps">{"".join(f'<li style="--i:{i}">{n}</li>' for i, n in enumerate(["Plan","Code","Build","Test","Release","Deploy","Operate","Monitor"]))}</ol>
+      <svg class="loopsvg" viewBox="0 0 560 260" role="img" aria-label="Infinity-shaped delivery loop: plan, code, build, release, deploy, operate">
+        <path class="lp-path" d="M280,130 C340,40 500,40 500,130 C500,220 340,220 280,130 C220,40 60,40 60,130 C60,220 220,220 280,130 Z"/>
+        <circle class="runner" r="9"/>
+        <g class="lp" style="--i:0"><rect x="136" y="48" width="68" height="28" rx="14"/><text x="170" y="67" text-anchor="middle">Plan</text></g><g class="lp" style="--i:1"><rect x="28" y="116" width="68" height="28" rx="14"/><text x="62" y="135" text-anchor="middle">Code</text></g><g class="lp" style="--i:2"><rect x="136" y="184" width="68" height="28" rx="14"/><text x="170" y="203" text-anchor="middle">Build</text></g><g class="lp" style="--i:3"><rect x="356" y="48" width="68" height="28" rx="14"/><text x="390" y="67" text-anchor="middle">Release</text></g><g class="lp" style="--i:4"><rect x="464" y="116" width="68" height="28" rx="14"/><text x="498" y="135" text-anchor="middle">Deploy</text></g><g class="lp" style="--i:5"><rect x="356" y="184" width="68" height="28" rx="14"/><text x="390" y="203" text-anchor="middle">Operate</text></g>
+        <text x="280" y="136" text-anchor="middle" class="mid">test &amp; monitor</text>
+      </svg></div>
+    <div class="card rv"><h3 class="mono" style="font-size:.95rem">A request, end to end (illustrative)</h3>
+      <svg class="flowsvg flowh" viewBox="0 0 900 190" role="img" aria-label="Request path: users, DNS and CDN, load balancer, app containers, database">
+        <path class="rail" d="M70,90 L830,90"/>
+        <g class="nd" style="--i:0"><rect x="8" y="62" width="124" height="56" rx="14"/><text x="70" y="96" text-anchor="middle">Users</text></g><g class="nd" style="--i:1"><rect x="188" y="62" width="124" height="56" rx="14"/><text x="250" y="96" text-anchor="middle">DNS + CDN</text></g><g class="nd" style="--i:2"><rect x="388" y="62" width="124" height="56" rx="14"/><text x="450" y="96" text-anchor="middle">Load balancer</text></g><g class="nd" style="--i:3"><rect x="588" y="62" width="124" height="56" rx="14"/><text x="650" y="96" text-anchor="middle">App containers</text></g><g class="nd" style="--i:4"><rect x="768" y="62" width="124" height="56" rx="14"/><text x="830" y="96" text-anchor="middle">Database</text></g>
+        <circle class="pk" style="--d:0.0s" r="7"/><circle class="pk" style="--d:1.4s" r="7"/><circle class="pk" style="--d:2.8s" r="7"/><circle class="pk" style="--d:4.199999999999999s" r="7"/>
+        <g class="mon"><path d="M450,128 L450,168" /><text x="450" y="184" text-anchor="middle">logs &amp; metrics</text></g>
+      </svg>
+      <svg class="flowsvg flowv" viewBox="0 0 330 560" role="img" aria-label="Request path: users, DNS and CDN, load balancer, app containers, database">
+        <path class="rail" d="M115,47 L115,527"/>
+        <g class="nd" style="--i:0"><rect x="30" y="20" width="170" height="54" rx="14"/><text x="115" y="53" text-anchor="middle">Users</text></g><g class="nd" style="--i:1"><rect x="30" y="128" width="170" height="54" rx="14"/><text x="115" y="161" text-anchor="middle">DNS + CDN</text></g><g class="nd" style="--i:2"><rect x="30" y="236" width="170" height="54" rx="14"/><text x="115" y="269" text-anchor="middle">Load balancer</text></g><g class="nd" style="--i:3"><rect x="30" y="344" width="170" height="54" rx="14"/><text x="115" y="377" text-anchor="middle">App containers</text></g><g class="nd" style="--i:4"><rect x="30" y="452" width="170" height="54" rx="14"/><text x="115" y="485" text-anchor="middle">Database</text></g>
+        <circle class="pk pkv" style="--d:0.0s" r="7"/><circle class="pk pkv" style="--d:1.4s" r="7"/><circle class="pk pkv" style="--d:2.8s" r="7"/><circle class="pk pkv" style="--d:4.199999999999999s" r="7"/>
+        <g class="mon"><path d="M200,367 L262,367"/><text x="265" y="371" text-anchor="start">logs &amp;</text><text x="265" y="387" text-anchor="start">metrics</text></g>
+      </svg></div>
+  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
