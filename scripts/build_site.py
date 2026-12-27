@@ -68,7 +68,7 @@ def head(title, desc, path, extra=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="Jigyasu Singh Chouhan">
-<meta name="theme-color" content="#f5fbec">
+<meta name="theme-color" content="#fff8ef">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jigyasu Singh Chouhan">
@@ -84,7 +84,7 @@ def head(title, desc, path, extra=""):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}/images/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316703f'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 {extra}
 </head>

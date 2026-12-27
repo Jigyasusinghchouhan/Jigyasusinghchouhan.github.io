@@ -226,7 +226,7 @@
   var cv = document.getElementById("motes");
   if (cv && !reduced && cv.getContext) {
     var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), motes = [], running = true;
-    var cols = ["47,191,113", "143,209,79", "255,228,92", "255,158,196"];
+    var cols = ["255,138,31", "255,95,162", "255,210,63", "255,126,182"];
     var size = function () {
       var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
