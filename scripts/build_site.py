@@ -291,7 +291,7 @@ def index_page():
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{marq}{marq}</div></div>
 
-<section style="padding-top:24px"><div class="wrap">
+<section style="padding-top:34px;padding-bottom:20px"><div class="wrap">
   <div class="stats rv">
     <div class="stat"><b class="grad">18+ / 10+</b><span>production / staging servers managed</span></div>
     <div class="stat"><b class="grad" data-count="15" data-suf="+">15+</b><span>production deployments automated</span></div>
@@ -302,7 +302,7 @@ def index_page():
   <p class="fine">Figures come from my resume and are approximate where marked. Server counts and cost savings are from a past employer role; the ~50% figure is self-reported from an independent project.</p>
 </div></section>
 
-<section style="padding-top:8px"><div class="wrap">
+<section style="padding-top:20px;padding-bottom:20px"><div class="wrap">
   <div class="featured rv">
     <span class="badge b-independent">Featured &middot; Independent</span>
     <h2>BreezeStay: <span class="grad">renting without the broker</span></h2>
@@ -343,7 +343,7 @@ def index_page():
   <div class="diag">
     <div class="card rv"><h3 class="mono" style="font-size:.95rem">Continuous delivery loop</h3>
       <ol class="steps" aria-label="Delivery loop steps">{"".join(f'<li style="--i:{i}">{n}</li>' for i, n in enumerate(["Plan","Code","Build","Test","Release","Deploy","Operate","Monitor"]))}</ol>
-      <svg class="loopsvg" viewBox="0 0 560 260" role="img" aria-label="Infinity-shaped delivery loop: plan, code, build, release, deploy, operate">
+      <svg class="loopsvg" viewBox="30 36 500 190" role="img" aria-label="Infinity-shaped delivery loop: plan, code, build, release, deploy, operate">
         <path class="lp-path" d="M280,130 C340,40 500,40 500,130 C500,220 340,220 280,130 C220,40 60,40 60,130 C60,220 220,220 280,130 Z"/>
         <circle class="runner" r="9"/>
         <g class="lp" style="--i:0"><rect x="136" y="48" width="68" height="28" rx="14"/><text x="170" y="67" text-anchor="middle">Plan</text></g><g class="lp" style="--i:1"><rect x="28" y="116" width="68" height="28" rx="14"/><text x="62" y="135" text-anchor="middle">Code</text></g><g class="lp" style="--i:2"><rect x="136" y="184" width="68" height="28" rx="14"/><text x="170" y="203" text-anchor="middle">Build</text></g><g class="lp" style="--i:3"><rect x="356" y="48" width="68" height="28" rx="14"/><text x="390" y="67" text-anchor="middle">Release</text></g><g class="lp" style="--i:4"><rect x="464" y="116" width="68" height="28" rx="14"/><text x="498" y="135" text-anchor="middle">Deploy</text></g><g class="lp" style="--i:5"><rect x="356" y="184" width="68" height="28" rx="14"/><text x="390" y="203" text-anchor="middle">Operate</text></g>
@@ -367,7 +367,7 @@ def index_page():
 
 <section id="projects"><div class="wrap">
   <div class="sec-head rv">{slate("03","projects")}<h2>Systems I have built and operated</h2><p>Independent products are kept separate from employer work. Each card opens a case study with architecture, challenges and what the evidence supports.</p></div>
-  <div class="grid g3">{featured}</div>
+  <div class="grid g3 p5">{featured}</div>
   <p style="text-align:center;margin-top:32px"><a class="btn primary" href="projects.html">View all projects and case studies {ic("arrow")}</a></p>
 </div></section>
 
