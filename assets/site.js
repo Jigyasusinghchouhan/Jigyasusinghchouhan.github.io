@@ -88,16 +88,20 @@
     })();
   }
 
-  /* card tilt (fine pointers only) */
+  /* card tilt + shine (fine pointers only) */
   if (!reduced && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".card, .stat").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "translateY(-7px) perspective(900px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 6) + "deg)";
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((x - 0.5) * 9).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
       });
-      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
@@ -161,5 +165,101 @@
       if (cmd === "sudo") { print("Nice try. This incident will be reported to… me. I am the admin."); return; }
       print(cmds[cmd] || ("command not found: " + cmd.replace(/</g, "&lt;") + " — try <b>help</b>"));
     });
+  }
+
+  /* scroll progress */
+  var bar = document.getElementById("reel-progress");
+  if (bar) {
+    var upd = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ")";
+    };
+    window.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
+  /* opening: film leader countdown, title card, curtains */
+  var intro = document.getElementById("intro");
+  var root = document.documentElement;
+  if (intro && root.classList.contains("intro-on")) {
+    var num = intro.querySelector(".count");
+    var done = false, timers = [];
+    var finish = function () {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout);
+      intro.classList.add("st-title", "st-out");
+      setTimeout(function () { intro.classList.add("st-gone"); root.classList.remove("intro-on"); }, 1200);
+      try { sessionStorage.setItem("intro", "1"); } catch (e) {}
+    };
+    var n = 3;
+    var tick = function () {
+      num.textContent = n;
+      if (n === 0) { intro.classList.add("st-title"); timers.push(setTimeout(finish, 1500)); return; }
+      n--; timers.push(setTimeout(tick, 650));
+    };
+    tick();
+    intro.querySelector(".skipbtn").addEventListener("click", finish);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish(); });
+  }
+
+  /* 3D hero scene: pointer + scroll parallax, click to explode layers */
+  var world = document.querySelector(".world");
+  var sceneEl = document.querySelector(".scene");
+  if (world && sceneEl && !reduced) {
+    var baseRx = 58, baseRz = -38;
+    var setView = function (dx, dy) {
+      world.style.setProperty("--rx", (baseRx + dy * -8).toFixed(1) + "deg");
+      world.style.setProperty("--rz", (baseRz + dx * 14).toFixed(1) + "deg");
+    };
+    sceneEl.addEventListener("pointermove", function (e) {
+      var r = sceneEl.getBoundingClientRect();
+      setView((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+    });
+    sceneEl.addEventListener("pointerleave", function () { setView(0, 0); });
+    sceneEl.addEventListener("click", function () { world.classList.toggle("explode"); });
+    window.addEventListener("scroll", function () {
+      var y = Math.min(window.scrollY, 600);
+      sceneEl.style.translate = "0 " + (y * 0.12).toFixed(1) + "px";
+    }, { passive: true });
+  }
+
+  /* hero motes: soft floating light on a 2D canvas */
+  var cv = document.getElementById("motes");
+  if (cv && !reduced && cv.getContext) {
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), motes = [], running = true;
+    var cols = ["47,191,113", "143,209,79", "255,228,92", "255,158,196"];
+    var size = function () {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(70, W / 16));
+      motes = [];
+      for (var i = 0; i < count; i++) motes.push({
+        x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 4.5,
+        vy: 0.15 + Math.random() * 0.5, vx: (Math.random() - 0.5) * 0.3, c: cols[i % cols.length], p: Math.random() * 6.28
+      });
+    };
+    size();
+    window.addEventListener("resize", size);
+    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) loop(); });
+    var vis = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && running) loop(); }).observe(cv);
+    var looping = false;
+    function loop() {
+      if (looping) return; looping = true;
+      (function frame() {
+        if (!running || !vis) { looping = false; return; }
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < motes.length; i++) {
+          var m = motes[i];
+          m.y -= m.vy; m.x += m.vx + Math.sin(m.p += 0.012) * 0.2;
+          if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+          var a = 0.25 + 0.35 * Math.abs(Math.sin(m.p));
+          var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3);
+          g.addColorStop(0, "rgba(" + m.c + "," + a + ")"); g.addColorStop(1, "rgba(" + m.c + ",0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 3, 0, 6.283); ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      })();
+    }
+    loop();
   }
 })();

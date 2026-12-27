@@ -68,7 +68,7 @@ def head(title, desc, path, extra=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="Jigyasu Singh Chouhan">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#f5fbec">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jigyasu Singh Chouhan">
@@ -84,12 +84,13 @@ def head(title, desc, path, extra=""):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}/images/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b5cf6'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316703f'/%3E%3Ctext x='50' y='70' font-size='62' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304121a'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 {extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="reel-progress" aria-hidden="true"></div>
 '''
 
 
@@ -134,14 +135,16 @@ def badge(p):
     return f'<span class="badge b-{p["cat"]}">{e(name)}</span>'
 
 
-def featured_card(p):
-    return f'''<a class="card rv" href="projects.html#{p["slug"]}">
+def featured_card(p, i=0):
+    mark = {"breezestay": "B", "drishti-enterprise": "D", "sutra-monitor": "S", "multi-model-ai-infrastructure": "M", "django-cicd-aws": "CI"}.get(p["slug"], p["name"][0])
+    return f'''<a class="card poster rv pg{i % 5}" href="projects.html#{p["slug"]}">
+  <div class="art" aria-hidden="true"><span>{mark}</span></div><div class="body">
   {badge(p)}
   <h3>{e(p["name"])}</h3>
   <div class="role">{e(p["role"])}</div>
   <p style="margin:0;color:var(--muted)">{e(p["purpose"])}</p>
   <div class="tags">{tags(p["tags"][:5])}</div>
-  <span class="more">Read case study {ic("arrow")}</span>
+  <span class="more">Read case study {ic("arrow")}</span></div>
 </a>'''
 
 
@@ -151,7 +154,7 @@ TERM_LINES = [
     ("$ kubectl get coffee", 'error: the server doesn\'t have a resource type "coffee"'),
     ("$ ./deploy.sh --day=friday", "nice try. fridays are for reading dashboards, not shipping."),
     ("$ vllm serve --multi-model", "all models loaded. the GPU is fine. the GPU is always fine."),
-    ("$ echo $STATUS", "open to DevOps / Platform / SRE roles  (Pune, Bangalore, Remote)"),
+    ("$ echo $STATUS", "DevOps Engineer @ Sigma Solve (present). Open to Pune, Ahmedabad, Bangalore, Remote."),
 ]
 STAGES = ["git push", "build", "test", "sonarqube", "docker", "deploy", "prod"]
 
@@ -167,7 +170,11 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
-    ("NOV 2025 — 1 DEC 2026", "Associate DevOps Engineer", "Rootle Voconv Private Limited",
+    ("DEC 2026 — PRESENT", "DevOps Engineer", "Sigma Solve, Inc.",
+     ["Rejoined Sigma Solve in December 2026, back where my DevOps career started in November 2023.",
+      "DevOps engineering across cloud infrastructure, CI/CD and production operations."],
+     ["AWS", "CI/CD", "Docker", "Kubernetes"]),
+    ("NOV 2025 — DEC 2026", "Associate DevOps Engineer", "Rootle AI (Rootle Voconv Private Limited)",
      ["Operated cloud, hybrid and GPU infrastructure for production AI and platform workloads.",
       "Managed AWS and hybrid infrastructure supporting 18+ production and 10+ staging servers.",
       "Operated GPU-based vLLM inference for several open-weight LLMs, benchmarking latency, throughput, utilisation and cost.",
@@ -179,7 +186,7 @@ EXPERIENCE = [
       "Built CI/CD pipelines with Jenkins, GitHub Actions and GitLab CI/CD, including standardised build, test, deploy and rollback workflows.",
       "Implemented AWS ECS and Auto Scaling, added SonarQube quality gates and managed Docker production deployments."],
      ["AWS ECS", "Jenkins", "Docker", "SonarQube"]),
-    ("DEC 2023 — JUN 2025", "DevOps Engineer", "Sigma Solve, Inc.",
+    ("NOV 2023 — JUN 2025", "DevOps Engineer", "Sigma Solve, Inc. (first stint)",
      ["Delivered DevOps and infrastructure work across 30+ client projects, with 10+ production deployments and support for 10+ live applications.",
       "Designed CI/CD and release workflows for Python, Node.js, PHP, .NET, AI/ML and JavaScript applications.",
       "Deployed distributed services and configured Grafana, Prometheus, CloudWatch and New Relic, DevSecOps controls and database operations."],
@@ -188,8 +195,8 @@ EXPERIENCE = [
 
 PERSON_LD = {
     "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
-    "image": SITE + "/images/about-me.png", "jobTitle": "DevOps, Platform & SRE Engineer",
-    "description": "DevOps and Platform Engineer with 3 years of experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
+    "image": SITE + "/images/about-me.png", "jobTitle": "DevOps Engineer at Sigma Solve; DevOps, Platform & SRE Engineer; Founder & Sole Engineer of BreezeStay", "worksFor": {"@type": "Organization", "name": "Sigma Solve"},
+    "description": "DevOps Engineer at Sigma Solve (present, rejoined December 2026) and Founder & Sole Engineer of BreezeStay, with experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
     "sameAs": [GITHUB, LINKEDIN, CREDLY],
     "alternateName": ["Jigyasu Chouhan", "Jigyasu Singh Chouhan DevOps Engineer"],
     "knowsLanguage": ["en", "hi"],
@@ -204,47 +211,75 @@ PERSON_LD = {
 }
 
 
+INTRO_JS = ('<script>try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
+            'document.documentElement.classList.add("intro-on")}catch(e){}</script>')
+
+INTRO_HTML = ('<div id="intro"><div class="curtain l"></div><div class="curtain r"></div>'
+              '<div class="leader"><div class="sweep"></div><div class="count">3</div></div>'
+              '<div class="title"><small>A feature presentation</small><b>Jigyasu Singh Chouhan</b><small style="margin:12px 0 0">DevOps &middot; Platform &middot; SRE</small></div>'
+              '<button class="skipbtn" type="button" aria-label="Skip intro">Skip intro &rsaquo;</button></div>')
+
+
+def slate(n, name, take="1"):
+    return (f'<div class="slate"><span class="stick"></span><div class="row"><span>Scene <em>{n}</em></span>'
+            f'<span>{name}</span><span>Take {take}</span></div></div>')
+
+
 def index_page():
-    desc = ("Jigyasu Singh Chouhan: DevOps, Platform & SRE Engineer, AWS Certified. Open to DevOps roles in Pune, Ahmedabad, Bangalore and remote. "
-            "Projects, resume, LinkedIn, GitHub.")
+    desc = ("Jigyasu Singh Chouhan: DevOps, Platform & SRE Engineer at Sigma Solve, AWS Certified, Founder of BreezeStay. "
+            "Open to DevOps conversations in Pune, Ahmedabad, Bangalore and remote. Projects, resume, LinkedIn, GitHub.")
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
                "inLanguage": "en", "about": {"@id": SITE + "/#person"}}
     page_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "name": "Jigyasu Singh Chouhan, DevOps Engineer",
                "mainEntity": {"@id": SITE + "/#person"}}
     out = head("Jigyasu Singh Chouhan | DevOps Engineer, Pune & Ahmedabad", desc, "",
-               "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (PERSON_LD, site_ld, page_ld)))
-    out += nav("")
+               INTRO_JS + "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (PERSON_LD, site_ld, page_ld)))
+    out += INTRO_HTML + nav("")
+    marq = "".join(f"<span>{t}</span>" for t in ["AWS","Kubernetes","Terraform","Docker","Jenkins","GitHub Actions","GitLab CI","Prometheus","Grafana","Python","Bash","Redis","RabbitMQ","vLLM","Azure","SonarQube"])
     term = "".join(
         f'<div class="l l{i}"><span class="c">{e(c)}</span><span class="o">{e(o)}</span></div>' for i, (c, o) in enumerate(TERM_LINES))
     stages = '<div class="stage-line"></div>'.join(
         f'<div class="stage" style="--i:{i}">{e(s)}</div>' for i, s in enumerate(STAGES))
     skills = "".join(f'<div class="card skill rv"><h3>{e(n)}</h3><div class="tags">{tags(items)}</div></div>' for n, items in SKILLS)
-    featured = "".join(featured_card(p) for p in PROJECTS if p["slug"] != "timetable-generation-system")
+    featured = "".join(featured_card(p, i) for i, p in enumerate(q for q in PROJECTS if q["slug"] != "timetable-generation-system"))
     exp = "".join(
-        f'<div class="tl-item rv"><div class="tl-date">{d}</div><h3>{e(r)}</h3><div class="co">{e(c)}</div>'
+        f'<div class="tl-item{" now" if i == 0 else ""} rv"><div class="tl-date">{d}</div><h3>{e(r)}{'<span class="present">NOW PLAYING</span>' if i == 0 else ""}</h3><div class="co">{e(c)}</div>'
         f'<ul class="ticks">{"".join(f"<li><span>{e(b)}</span></li>" for b in bl)}</ul>'
         f'<div class="tags" style="margin-top:12px">{tags(tg)}</div></div>'
-        for d, r, c, bl, tg in EXPERIENCE)
+        for i, (d, r, c, bl, tg) in enumerate(EXPERIENCE))
     out += f'''<main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="beam" aria-hidden="true"></div><canvas id="motes" aria-hidden="true"></canvas><div class="wrap">
   <div class="hero-grid">
     <div>
-      <img class="avatar" src="images/about-me.png" width="88" height="88" alt="Portrait of Jigyasu Singh Chouhan">
-      <div class="eyebrow">DevOps Engineer &middot; Pune &middot; Ahmedabad &middot; Bangalore &middot; Remote</div>
-      <h1><span class="grad">Jigyasu Singh Chouhan</span></h1>
-      <p class="role">DevOps, Platform &amp; SRE Engineer. I design, build, deploy and operate real systems on AWS.</p>
+      <div class="presents">A DevOps feature presentation</div>
+      <img class="avatar" src="images/about-me.png" width="92" height="92" alt="Portrait of Jigyasu Singh Chouhan">
+      <h1><span class="title-line"><span class="grad" style="--td:.3s">Jigyasu</span></span> <span class="title-line"><span class="grad" style="--td:.5s">Singh Chouhan</span></span></h1>
+      <p class="role">DevOps, Platform &amp; SRE Engineer, currently at <b>Sigma Solve</b>, and Founder &amp; Sole Engineer of <b>BreezeStay</b>. I design, build, deploy and operate real systems on AWS.</p>
       <div class="typed" aria-hidden="true">$ <span>automate --everything --pray-never</span></div>
       <div class="cta">
         <a class="btn primary" href="projects.html">View projects {ic("arrow")}</a>
+        <a class="btn amber" href="https://breezestay.in" target="_blank" rel="noopener noreferrer">BreezeStay</a>
         <a class="btn" href="Jigyasu%20Singh%20Chouhan_2026.pdf">{ic("down")} Resume</a>
         <a class="btn" href="#contact">{ic("mail")} Contact</a>
       </div>
-      <div class="chips"><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Kubernetes &middot; Terraform &middot; CI/CD</span><span class="chip">Production AI infrastructure</span></div>
+      <div class="chips"><span class="chip live">Present: Sigma Solve (rejoined Dec 2026)</span><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Pune &middot; Ahmedabad &middot; Bangalore &middot; Remote</span></div>
     </div>
-    <div class="term hero-art" aria-label="Animated terminal">
-      <div class="term-bar"><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
-      <div class="term-body">{term}</div>
+    <div class="scene" aria-hidden="true">
+      <div class="world">
+        <div class="slab s1"><i></i><i></i><i></i><i></i><b>Cloud &middot; AWS &middot; Azure</b></div>
+        <div class="slab s2"><i></i><i></i><i></i><i></i><b>Containers &middot; K8s</b></div>
+        <div class="slab s3"><i></i><i></i><i></i><i></i><b>CI/CD &middot; IaC</b></div>
+        <div class="slab s4"><i></i><i></i><i></i><i></i><b>Observe &middot; Secure</b></div>
+        <div class="cube-pos c1"><div class="cube" style="--cd:-1s"><span>K8s</span><span>AWS</span><span>Git</span><span>TF</span><span>CI</span><span>Py</span></div></div>
+        <div class="cube-pos c2"><div class="cube" style="--cd:-4s"><span>Linux</span><span>Docker</span><span>Grafana</span><span>Redis</span><span>vLLM</span><span>Bash</span></div></div>
+        <div class="cube-pos c3"><div class="cube" style="--cd:-7s"><span>IAM</span><span>VPC</span><span>EC2</span><span>S3</span><span>ECS</span><span>RDS</span></div></div>
+      </div>
+      <div class="hint">move your cursor to orbit &middot; click to explode the stack</div>
     </div>
+  </div>
+  <div class="term" aria-label="Animated terminal" style="margin-top:34px">
+    <div class="term-bar"><i></i><i></i><i></i><span style="margin:0 auto">jigyasu@platform-eng: ~</span></div>
+    <div class="term-body">{term}</div>
   </div>
   <div class="pipe" role="img" aria-label="Animated pipeline from git push to production">
     <div class="pipe-title">commit to production, no humans harmed</div>
@@ -252,6 +287,8 @@ def index_page():
     <div class="pipe-cap">all stages green. nobody touched the console. go get chai.</div>
   </div>
 </div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{marq}{marq}</div></div>
 
 <section style="padding-top:24px"><div class="wrap">
   <div class="stats rv">
@@ -264,14 +301,28 @@ def index_page():
   <p class="fine">Figures come from my resume and are approximate where marked. Server counts and cost savings are from a past employer role; the ~50% figure is self-reported from an independent project.</p>
 </div></section>
 
+<section style="padding-top:8px"><div class="wrap">
+  <div class="featured rv">
+    <span class="badge b-independent">Featured &middot; Independent</span>
+    <h2>BreezeStay: <span class="grad">renting without the broker</span></h2>
+    <p>I am the <b>Founder &amp; Sole Engineer</b> of BreezeStay: zero-brokerage, owner-authorised flats, rooms and PGs with flatmate matching. The fee is clear before booking and there are no fake listings. I design, build, deploy and operate it end to end, alongside my DevOps role at Sigma Solve.</p>
+    <p class="honest">Honest status: the first owner-authorised pilot home in Pune is being prepared. No homes are open for booking yet.</p>
+    <div class="cta" style="margin-bottom:0;position:relative">
+      <a class="btn amber" href="https://breezestay.in" target="_blank" rel="noopener noreferrer">Visit breezestay.in</a>
+      <a class="btn" href="projects.html#breezestay">Read the case study</a>
+    </div>
+    <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Terraform</span></div>
+  </div>
+</div></section>
+
 <section id="about"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">01 / about</div><h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from December 2023 through December 2026.</p></div>
+  <div class="sec-head rv">{slate("01","about")}<h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from November 2023 to today, now back at Sigma Solve where I started.</p></div>
   <div class="two">
     <div class="card rv"><ul class="ticks">
       <li><span>Manage production infrastructure across <b>AWS and Azure</b> with Docker, Kubernetes, Terraform and Infrastructure as Code.</span></li>
       <li><span>Built and operated CI/CD with <b>Jenkins, GitHub Actions and GitLab CI/CD</b>, with a focus on DevSecOps and cloud security.</span></li>
       <li><span>Used monitoring and observability tooling, and supported infrastructure controls for <b>ISO 27001 and SOC 2</b>.</span></li>
-      <li><span>Operate GPU-based <b>vLLM</b> serving and distributed workloads with Redis, RabbitMQ and Celery.</span></li>
+      <li><span>Operated GPU-based <b>vLLM</b> serving and distributed workloads with Redis, RabbitMQ and Celery.</span></li>
       <li><span>Founded <b>BreezeStay</b> and built <b>Drishti Enterprise</b> and <b>Sutra Monitor</b> independently.</span></li>
     </ul></div>
     <div class="grid">
@@ -282,23 +333,23 @@ def index_page():
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">02 / skills</div><h2>Technical arsenal</h2><p>What I use day to day, grouped by job to be done.</p></div>
+  <div class="sec-head rv">{slate("02","skills")}<h2>Technical arsenal</h2><p>What I use day to day, grouped by job to be done.</p></div>
   <div class="grid g3">{skills}</div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">03 / projects</div><h2>Systems I have built and operated</h2><p>Independent products are kept separate from employer work. Each card opens a case study with architecture, challenges and what the evidence supports.</p></div>
+  <div class="sec-head rv">{slate("03","projects")}<h2>Systems I have built and operated</h2><p>Independent products are kept separate from employer work. Each card opens a case study with architecture, challenges and what the evidence supports.</p></div>
   <div class="grid g3">{featured}</div>
   <p style="text-align:center;margin-top:32px"><a class="btn primary" href="projects.html">View all projects and case studies {ic("arrow")}</a></p>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">04 / experience</div><h2>Professional timeline</h2></div>
+  <div class="sec-head rv">{slate("04","experience")}<h2>Professional timeline</h2></div>
   <div class="tl">{exp}</div>
 </div></section>
 
 <section id="certifications"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">05 / certifications</div><h2>Credentials</h2></div>
+  <div class="sec-head rv">{slate("05","certifications")}<h2>Credentials</h2></div>
   <div class="grid g3">
     <div class="card rv"><span class="badge b-independent">Certified</span><h3>AWS Certified Solutions Architect &ndash; Associate (SAA-C03)</h3><p style="color:var(--muted);margin:0">Amazon Web Services &middot; Passed 5 December 2026</p><a class="more" href="{CREDLY}" target="_blank" rel="noopener noreferrer">Verify on Credly {ic("ext")}</a></div>
     <div class="card rv"><span class="badge b-academic">Graduate</span><h3>AWS Academy Cloud Architecting</h3><p style="color:var(--muted);margin:0">AWS Academy</p></div>
@@ -307,7 +358,7 @@ def index_page():
 </div></section>
 
 <section id="shell"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">06 / shell</div><h2>Poke around the terminal</h2><p>A tiny shell, because every DevOps portfolio needs one. Try <code class="mono">help</code>, <code class="mono">joke</code> or <code class="mono">coffee</code>.</p></div>
+  <div class="sec-head rv">{slate("06","shell")}<h2>Poke around the terminal</h2><p>A tiny shell, because every DevOps portfolio needs one. Try <code class="mono">help</code>, <code class="mono">joke</code> or <code class="mono">coffee</code>.</p></div>
   <div class="shell rv">
     <div class="term-bar"><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><i style="background:#cfc8b8"></i><span style="margin-left:auto;margin-right:auto">jigyasu@platform-eng: ~</span></div>
     <div class="shell-body"><div class="out">Welcome. Type <b>help</b> to see commands.</div><div id="shell-out"></div></div>
@@ -316,7 +367,7 @@ def index_page():
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">07 / contact</div><h2>Let&rsquo;s build something reliable</h2><p>Open to DevOps, Platform and SRE roles. Reach out about cloud infrastructure, DevSecOps or production AI infrastructure.</p></div>
+  <div class="sec-head rv">{slate("07","contact")}<h2>Let&rsquo;s build something reliable</h2><p>Open to DevOps, Platform and SRE roles. Reach out about cloud infrastructure, DevSecOps or production AI infrastructure.</p></div>
   <div class="two">
     <form class="card rv" action="{FORM}" method="POST">
       <label>Name<input name="name" type="text" required autocomplete="name"></label>
@@ -332,6 +383,7 @@ def index_page():
     </div>
   </div>
 </div></section>
+<div class="theend wrap"><big aria-hidden="true">THE END</big><small>thanks for watching &middot; no incidents were harmed</small></div>
 </main>
 '''
     return out + footer()
