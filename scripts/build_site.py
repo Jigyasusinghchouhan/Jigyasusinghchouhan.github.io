@@ -172,7 +172,7 @@ SKILLS = [
 
 EXPERIENCE = [
     ("DEC 2026 — PRESENT", "DevOps Engineer", "Sigma Solve, Inc.",
-     ["Rejoined Sigma Solve in December 2026, back where my DevOps career started in November 2023.",
+     ["DevOps Engineer at Sigma Solve since December 2026.",
       "Present work: CI/CD pipelines and AWS infrastructure."],
      ["AWS", "CI/CD"]),
     ("NOV 2025 — DEC 2026", "Associate DevOps Engineer", "Rootle AI (Rootle Voconv Private Limited)",
@@ -197,7 +197,7 @@ EXPERIENCE = [
 PERSON_LD = {
     "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#person", "name": "Jigyasu Singh Chouhan", "url": SITE + "/",
     "image": SITE + "/images/about-me.png", "jobTitle": "DevOps Engineer at Sigma Solve; DevOps, Platform & SRE Engineer; Founder & Sole Engineer of BreezeStay", "worksFor": {"@type": "Organization", "name": "Sigma Solve"},
-    "description": "DevOps Engineer at Sigma Solve (present, rejoined December 2026) and Founder & Sole Engineer of BreezeStay, with experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
+    "description": "DevOps Engineer at Sigma Solve (present) and Founder & Sole Engineer of BreezeStay, with experience in AWS, Azure, Kubernetes, DevSecOps, compliance and production AI infrastructure.",
     "sameAs": [GITHUB, LINKEDIN, CREDLY],
     "alternateName": ["Jigyasu Chouhan", "Jigyasu Singh Chouhan DevOps Engineer"],
     "knowsLanguage": ["en", "hi"],
@@ -263,7 +263,7 @@ def index_page():
         <a class="btn" href="Jigyasu%20Singh%20Chouhan_2026.pdf">{ic("down")} Resume</a>
         <a class="btn" href="#contact">{ic("mail")} Contact</a>
       </div>
-      <div class="chips"><span class="chip live">Present: Sigma Solve (rejoined Dec 2026)</span><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Pune &middot; Ahmedabad &middot; Bangalore &middot; Remote</span></div>
+      <div class="chips"><span class="chip live">Present: Sigma Solve</span><span class="chip">AWS Certified Solutions Architect &ndash; Associate</span><span class="chip">Pune &middot; Ahmedabad &middot; Bangalore &middot; Remote</span></div>
     </div>
     <div class="scene" aria-hidden="true">
       <div class="world">
@@ -317,7 +317,7 @@ def index_page():
 </div></section>
 
 <section id="about"><svg class="reel" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="10"/><circle cx="60" cy="24" r="12"/><circle cx="60" cy="96" r="12"/><circle cx="24" cy="60" r="12"/><circle cx="96" cy="60" r="12"/></svg><div class="wrap">
-  <div class="sec-head rv">{slate("01","about")}<h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from November 2023 to today, now back at Sigma Solve where I started.</p></div>
+  <div class="sec-head rv">{slate("01","about")}<h2>Engineer who ships <span class="grad">and operates</span></h2><p>About three years of hands-on DevOps and Platform Engineering, from November 2023 to today.</p></div>
   <div class="two">
     <div class="card rv"><ul class="ticks">
       <li><span>Manage production infrastructure across <b>AWS and Azure</b> with Docker, Kubernetes, Terraform and Infrastructure as Code.</span></li>

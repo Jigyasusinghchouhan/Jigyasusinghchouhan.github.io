@@ -136,7 +136,7 @@
     ];
     var cmds = {
       help: "Commands: <b>whoami</b> · <b>now</b> · <b>projects</b> · <b>skills</b> · <b>breezestay</b> · <b>contact</b> · <b>resume</b> · <b>joke</b> · <b>coffee</b> · <b>clear</b>",
-      whoami: "Jigyasu Singh Chouhan — DevOps / Platform / SRE Engineer, Pune. DevOps Engineer at <b>Sigma Solve</b> (present, rejoined Dec 2026) and Founder &amp; Sole Engineer of <b>BreezeStay</b>.",
+      whoami: "Jigyasu Singh Chouhan — DevOps / Platform / SRE Engineer, Pune. DevOps Engineer at <b>Sigma Solve</b> (present) and Founder &amp; Sole Engineer of <b>BreezeStay</b>.",
       now: "Currently: DevOps Engineer @ <b>Sigma Solve</b> (Dec 2026 – Present) + building BreezeStay's first Pune pilot home.",
       projects: "BreezeStay · Drishti Enterprise · Sutra Monitor · Multi-Model AI Infrastructure · Django CI/CD on AWS — see <b>projects.html</b>.",
       skills: "AWS · Azure · Kubernetes · Terraform · Jenkins · GitHub Actions · Docker · Prometheus · Grafana · vLLM · Python · Bash · TypeScript",
