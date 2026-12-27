@@ -160,19 +160,21 @@ STAGES = ["git push", "build", "test", "sonarqube", "docker", "deploy", "prod"]
 
 SKILLS = [
     ("Cloud", ["AWS (EC2, ECS, EKS, S3, RDS, ALB, VPC, IAM, Route53, CloudWatch)", "Azure", "Cloudflare"]),
-    ("CI/CD & IaC", ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Terraform", "SonarQube", "Maven"]),
+    ("CI/CD & IaC", ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Terraform", "SonarQube", "Maven", "Git", "Bitbucket"]),
     ("Containers", ["Docker", "Kubernetes", "AWS ECS / EKS", "NGINX"]),
     ("Observability", ["Prometheus", "Grafana", "CloudWatch", "New Relic"]),
+    ("Web, Linux & Networking", ["Linux", "NGINX", "Apache Tomcat", "Cloudflare", "SSL/TLS", "DNS", "VPN"]),
     ("AI Infrastructure", ["vLLM", "GPU infrastructure", "CUDA", "Multi-model serving", "Inference benchmarking"]),
     ("Distributed Systems", ["Redis", "RabbitMQ", "Celery", "Event-driven design", "Async workers"]),
-    ("Security & Compliance", ["IAM roles & policies", "Secrets management", "Git branch protection", "ISO 27001 / SOC 2 support"]),
-    ("Languages & Data", ["Python", "Bash", "TypeScript", "SQL", "PostgreSQL", "MySQL", "MongoDB"]),
+    ("Security & Compliance", ["DevSecOps", "IAM roles & policies", "Secrets management", "Git branch protection", "ISO 27001 / ISMS / SOC 2 support", "Disaster recovery"]),
+    ("Languages & Data", ["Python", "Bash", "TypeScript", "YAML", "SQL", "PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Backup & restore"]),
 ]
 
 EXPERIENCE = [
     ("DEC 2026 — PRESENT", "DevOps Engineer", "Sigma Solve, Inc.",
      ["Rejoined Sigma Solve in December 2026, back where my DevOps career started in November 2023.",
-      "DevOps engineering across cloud infrastructure, CI/CD and production operations."],
+      "DevOps engineering across cloud infrastructure, CI/CD and production operations, building on the delivery record from my first stint below.",
+      "Day to day: pipelines and release workflows, AWS infrastructure, monitoring and production support."],
      ["AWS", "CI/CD", "Docker", "Kubernetes"]),
     ("NOV 2025 — DEC 2026", "Associate DevOps Engineer", "Rootle AI (Rootle Voconv Private Limited)",
      ["Operated cloud, hybrid and GPU infrastructure for production AI and platform workloads.",
