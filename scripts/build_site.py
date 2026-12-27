@@ -173,9 +173,8 @@ SKILLS = [
 EXPERIENCE = [
     ("DEC 2026 — PRESENT", "DevOps Engineer", "Sigma Solve, Inc.",
      ["Rejoined Sigma Solve in December 2026, back where my DevOps career started in November 2023.",
-      "DevOps engineering across cloud infrastructure, CI/CD and production operations, building on the delivery record from my first stint below.",
-      "Day to day: pipelines and release workflows, AWS infrastructure, monitoring and production support."],
-     ["AWS", "CI/CD", "Docker", "Kubernetes"]),
+      "Present work: CI/CD pipelines and AWS infrastructure."],
+     ["AWS", "CI/CD"]),
     ("NOV 2025 — DEC 2026", "Associate DevOps Engineer", "Rootle AI (Rootle Voconv Private Limited)",
      ["Operated cloud, hybrid and GPU infrastructure for production AI and platform workloads.",
       "Managed AWS and hybrid infrastructure supporting 18+ production and 10+ staging servers.",
