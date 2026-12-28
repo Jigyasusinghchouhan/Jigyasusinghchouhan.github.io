@@ -25,6 +25,15 @@ python3 scripts/build_site.py
 
 Every project has an `evidence` field. Do not add metrics, customers or uptime claims without a source.
 
+## Checks
+
+```bash
+python3 scripts/build_site.py   # regenerate pages from source
+python3 scripts/check_site.py   # broken internal links/anchors, missing alt text, duplicate ids, title/meta/lang
+```
+
+Run both before pushing: the checker catches broken internal links and anchors, images without alt text, duplicate ids, and missing title, meta description or `lang` before they reach the live site.
+
 ## Design notes
 
 Light, warm-neutral theme with a ink-and-cream palette with one coral-red accent and no gradients. System font stack, so no font downloads. Animations respect `prefers-reduced-motion`. Independent projects, employer work and academic work are labelled separately.
